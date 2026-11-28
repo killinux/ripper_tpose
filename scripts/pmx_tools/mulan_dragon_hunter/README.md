@@ -4,6 +4,7 @@
 成品 `E:\game_export\RiseOfEros\_混搭\仿制_王者荣耀_花木兰_水晶猎龙者\花木兰_水晶猎龙者_仿制v1.pmx`。
 **v2（同日下午，六处差距全部补上：Vindictus 的护胸 / 龙爪 / 短裤 / 肩甲，程序生成的水晶和水晶剑刃）见 [v2/README.md](v2/README.md)。**
 **v11（2026-11-21，不再拼零件：照「MS移植第 44 期」的预览图重新建模，盔甲从皮肤上长出来，贴图全部程序生成）见 [v3/README.md](v3/README.md)。**
+**v12（2026-11-22，v11 被判「并不还原」后重做：每个零件的轮廓和贴图直接从预览图上取，贴身的上衣用图像投影）见 [v4/README.md](v4/README.md)。**
 这一页是 v1 的配方。
 这里是整条配方，三个脚本都是普通 Python（numpy + Pillow，PMX 读写用 mmd_tools 的模块，经 `pmx_head_swap/core.py` 加载）。
 

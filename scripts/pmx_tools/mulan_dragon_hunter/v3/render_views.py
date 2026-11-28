@@ -1,6 +1,6 @@
 # Render a PMX from several angles (Eevee, mmd_tools materials, rest pose, no physics).
 #   blender -b --factory-startup --python render_views.py -- --pmx P --out DIR --views name:yaw:pitch:centre_m:size_m ...
-#           [--res 700x1100] [--dark] [--persp]
+#           [--res 700x1100] [--dark] [--view-transform Standard] [--hide material ...]
 # yaw 0 = front, 90 = the model's left side, 180 = back; pitch > 0 looks down.
 import argparse
 import math
@@ -19,6 +19,7 @@ ap.add_argument("--views", nargs="+", default=["front:0:0:0.86:1.95"])
 ap.add_argument("--res", default="700x1100")
 ap.add_argument("--dark", action="store_true", help="dark studio background like the HS2 previews")
 ap.add_argument("--hide", nargs="*", default=[], help="material name substrings to hide")
+ap.add_argument("--view-transform", default="", help="e.g. Standard (true texture colours); default = Blender's Filmic")
 args = ap.parse_args(argv)
 args.out = os.path.abspath(args.out)
 os.makedirs(args.out, exist_ok=True)
@@ -60,6 +61,8 @@ scene.render.resolution_x, scene.render.resolution_y = w, h
 scene.render.film_transparent = False
 scene.render.image_settings.file_format = "PNG"
 scene.eevee.taa_render_samples = 32
+if args.view_transform:
+    scene.view_settings.view_transform = args.view_transform
 world = bpy.data.worlds.new("w")
 world.use_nodes = True
 bg = (0.045, 0.045, 0.05, 1) if args.dark else (0.6, 0.6, 0.62, 1)
