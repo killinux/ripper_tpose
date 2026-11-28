@@ -730,6 +730,19 @@ Original Proportions 赤足没有 XPS。
 - Keyhole dress 的第 4 个槽（21896 个面）：mod 的网格挂的是 `CH_P_EVE_09_V02` 的 `MI_CH_P_EVE_V02_TypeB_Back`，
   `swap_mod_mesh.py` 按槽名 `MI_CH_P_EVE_29_03` 拿了 29 号的材质。高清版这块沿用普通版，4 个材质换了 3 个。
 
+**热门服装那批（2026-11-28 起，按下载进度做）**
+
+清单和下载链接：仓库 `html/stellarblade_hot_outfits_1122.html`（11-22 调研的 30 个 + 11-28 补的 11 个新出的，69 个文件，带截图和勾选框）。
+下好一个，`stage.py` / `looks.py` 登记一个；样品是 #174 Sexy Sweater 的「不带内裤」版（替换 Crimson Wings 的网格 `CH_P_EVE_39`，底包和
+Revealing Crimson Wings 一样用 `CH_P_EVE_OneMillion_01`；mod 还换了身体贴图 `CH_EVE_BaseBody_V02_F1_A` / `_N`，包里用的就是它的）。
+
+- **坑 10：现做的材质拿了别的图层的粗糙度。** `fill_materials.py` 现做材质时，按名字取第一个带 rough 的标量。Eve 的皮肤母材质
+  `MA_Skin_EVE` 排第一个的是血迹层的 `BloodRoughness` 0.1，皮肤就亮得像抹了油（Sexy Sweater 样品第一版，还有 11-22 的 Laniakea）。
+  现在 `instance_roughness()`：皮肤（祖先里有 `MA_Skin*`）取 `MinRoughness` / `MaxRoughness` 的中间（0.23 / 1.11 → 0.67；游戏是按
+  ORSS 遮罩的 G 在两者之间取，高清版照这个接）；别的材质取第一个不属于别的图层（血迹、化妆、丝袜、菲涅尔……）的粗糙度，
+  已做过的 Black Sling 墨镜（0.36）、Crimson Wings 乳胶（0.30）结果不变。
+- 已经跑过的步骤 `run_look.py` / `batch.py` 会跳过，改了代码要重做加 `--redo swap,fill,...`。
+
 ## `validate_eve.py`
 
 脚本导入 Eve 的标准身体、完整 Face_003、默认发型和独立长马尾。身体/头发 PSK 会检查

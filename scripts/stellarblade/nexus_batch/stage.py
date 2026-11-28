@@ -41,6 +41,8 @@ MODS = {
     "EvilMaid": [r"E:\Downloads\Evil maid-1347-1-2-1752854499.zip", r"E:\Downloads\Evil maid horn-1347-1-0-1752387385.zip"],
     "SummerVacation": [r"E:\Downloads\Summer vacation-1487-1-1-1752848183.zip",
                        r"E:\Downloads\Summer vacation tits-1487-1-1-1752848216.zip"],
+    # 2026-11-28: the hot-outfit batch of the 11-22 survey (html/stellarblade_hot_outfits_1122.html), as they arrive
+    "SexySweater": [r"E:\Downloads\SS Without Panties-174-1-1-1750608813.zip"],
 }
 
 

@@ -14,6 +14,24 @@
 
 ---
 
+## 2026-11-28 — 剑星：热门服装 mod 下载页（41 个 mod、69 个文件）和这批的第一个样品（#174 Sexy Sweater）；`fill_materials.py` 现做的皮肤不再拿血迹层的粗糙度
+
+1. **起因**：用户问还有哪些火的 mod 没下。11-22 调研的 30 个一个都还没下，又查了 11-22 之后新出的服装（11 个），都做进下载页。
+   用户让我直接下载再转换：Nexus 的文件要登录才能下，只走用户自己的浏览器；先拿已经下好的 #174 做样品，下载监视器按 mod 号 + 精确字节数等其余的。
+2. **新增**：`html/stellarblade_hot_outfits_1122.html`，四组表格（全时段下载最多 / 点赞特别高 / 最近的新热门 / 11-22 之后新出的）。
+   每个 mod 有主图（Nexus 公开 GraphQL 的 `pictureUrl`，从 Nexus 直接加载，30 + 11 张都核对过能打开）、「更多截图」链接（mod 页面不登录脚本打不开）、
+   中文说明、下载量 / 点赞 / 发布日期，以及要下的文件链接、大小和勾选框（勾选只存在浏览器里）。挑文件的规则写在页头：CNS 版和替换版二选一给 CNS 版、
+   mod 标了必需的都列上、不用下 CNS 框架和 UE4SS。
+3. **样品**：`nexus_batch/stage.py` / `looks.py` 加 Sexy Sweater（#174，Kaineriqa）的「不带内裤」版：替换 Crimson Wings 的网格 `CH_P_EVE_39`，
+   底包和 Revealing Crimson Wings 一样用 `CH_P_EVE_OneMillion_01`，身体用 mod 自带的 `CH_EVE_BaseBody_V02_F1_A` / `_N`（和 mod 里的逐像素一致）。
+   Blender / 高清 Blender / PMX / XPS 归档，插件对比图，画廊 55 + 8 套。
+4. **修复**（`nexus_batch/fill_materials.py`）：现做材质时按名字取第一个带 rough 的标量。Eve 的皮肤母材质 `MA_Skin_EVE` 排第一的是血迹层的
+   `BloodRoughness` 0.1，皮肤亮得像抹了油（样品第一版，还有 11-22 交付的 Vindictus Laniakea，**Laniakea 还没重做**）。新的 `instance_roughness()`：
+   皮肤（祖先里有 `MA_Skin*`）取 `MinRoughness` / `MaxRoughness` 的中间（0.23 / 1.11 → 0.67；游戏按 ORSS 遮罩的 G 在两者之间取，高清版照这个接）；
+   别的材质取第一个不属于别的图层（血迹、化妆、丝袜、菲涅尔……）的粗糙度，Black Sling 墨镜（0.36）、Crimson Wings 乳胶（0.30）的取值不变。
+5. **验证**：样品改完重跑（`--redo swap,...`）皮肤是正常的哑光；跳舞预览正常，静止漂移 0.7 cm；归档自检 3/3；高清版皮肤按 ORSS 接（粗糙度 0.229–1.108，
+   次表面散射同头部），毛衣加了针织花纹；插件 16/16、没缺图、两种模式再导出的 PMX 一致。
+
 ## 2026-11-22 — 剑星：mod 画廊补齐最后 4 套（Gantz Sling 三套的高清版、赤足的 XPS）；`hq_mod_outfits.py` 修两个读错游戏原版的坑
 
 1. **起因**：`_mod画廊` 62 张卡片里 4 张发灰（少一种格式），都是之前做的：Gantz Sling 三套（11-14，`swap_mod_mesh.py`）没有高清 Blender，

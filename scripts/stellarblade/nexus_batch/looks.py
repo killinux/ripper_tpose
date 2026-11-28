@@ -38,6 +38,8 @@ MODS = {
     "EvilMaid": dict(nexus=1347, author="songeda", title="Evil maid from Vindictus", file="Evil maid 1.2 + Evil maid horn 1.0"),
     "SummerVacation": dict(nexus=1487, author="songeda", title="Summer vacation",
                            file="Summer vacation 1.1 / Summer vacation tits 1.1"),
+    # 2026-11-28: the hot-outfit batch of the 11-22 survey (html/stellarblade_hot_outfits_1122.html), as downloaded
+    "SexySweater": dict(nexus=174, author="Kaineriqa", title="Sexy Sweater for EVE", file="SS Without Panties 1.1"),
 }
 
 LOOKS = []
@@ -155,6 +157,11 @@ for name, sub in (("", "Summer vacation-1487-1-1-1752848183"), ("_Tits", "Summer
     look("Eve_Mod_SummerVacation" + name, "SummerVacation", [("SummerVacation", sub)],
          "summer651/Content/Art/Character/PC/CH_P_EVE_51/CH_P_EVE_51", "CH_P_EVE_51",
          "Summer Vacation" + (" (tits)" if name else ""), date="2026-11-22")
+
+# --- 2026-11-28: the hot-outfit batch (11-22 survey + the 11-28 additions), one look per downloaded variant
+look("Eve_Mod_SexySweater_NoPanties", "SexySweater", [("SexySweater", ".")],
+     "SB/Content/Art/Character/PC/CH_P_EVE_39/CH_P_EVE_39", "CH_P_EVE_OneMillion_01", "Sexy Sweater (no panties)",
+     date="2026-11-28")         # replaces the Crimson Wings mesh, as Revealing Crimson Wings does; brings body maps too
 
 BY_LABEL = {lk["label"]: lk for lk in LOOKS}
 assert len(BY_LABEL) == len(LOOKS), len(LOOKS)

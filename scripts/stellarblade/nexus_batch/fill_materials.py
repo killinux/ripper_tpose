@@ -109,6 +109,27 @@ def constant_image(name, rgb, alpha):
     return image(path, True)
 
 
+# scalars of other layers a "...roughness" name match must skip: Eve's skin master MA_Skin_EVE lists BloodRoughness 0.1
+# first, and the built body of Laniakea (11-22) and Sexy Sweater (11-28) came out wet-looking with it
+OTHER_LAYER = ("blood", "cosmetic", "stocking", "ml_stk", "fresnel", "clearcoat", "fuzz", "pattern", "scratch",
+               "detail")
+
+
+def instance_roughness(sc, chain):
+    """(roughness, note) a built material takes from the instance's scalars (lower-case names).  A skin (master
+    MA_Skin*) reads its ORSS mask's G channel between MinRoughness and MaxRoughness (hq_mod_outfits.py wires the mask
+    in the HQ .blend): the middle of the two stands in for it here.  Anything else: the first "...roughness" that is
+    not another layer's - unchanged for the materials built so far (Black Sling's lens GlobalRoughness, the Crimson
+    Wings vinyl RoughnessMax)."""
+    if any(str(c).lower().startswith("ma_skin") for c in chain) and "minroughness" in sc and "maxroughness" in sc:
+        lo, hi = sc["minroughness"], sc["maxroughness"]
+        return (lo + hi) / 2.0, "skin: middle of min %.2f / max %.2f" % (lo, hi)
+    for k, v in sc.items():
+        if "rough" in k and not any(x in k for x in OTHER_LAYER):
+            return v, None
+    return None, None
+
+
 def build(name, tex):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
@@ -289,10 +310,10 @@ for s in spec["slots"]:
             notes.append("colour %.2f %.2f %.2f" % tuple(p.inputs["Base Color"].default_value[:3]))
         sc = {k.lower(): v for k, v in (s.get("scalars") or {}).items() if isinstance(v, (int, float))}
         if not tex.get("orm"):
-            rough = next((v for k, v in sc.items() if "rough" in k), None)
+            rough, why = instance_roughness(sc, s.get("ancestors") or [])
             if rough is not None:
                 p.inputs["Roughness"].default_value = max(0.0, min(1.0, rough))
-                notes.append("roughness %.2f" % p.inputs["Roughness"].default_value)
+                notes.append("roughness %.2f%s" % (p.inputs["Roughness"].default_value, (" - %s" % why) if why else ""))
         translucent = (s.get("blend") or "").endswith("Translucent")
         if translucent:
             op = sc.get("opacity")
