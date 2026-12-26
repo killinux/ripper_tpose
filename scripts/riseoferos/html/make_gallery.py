@@ -67,6 +67,66 @@ BLENDER = r"D:\Program Files\blender-3.6.15-windows-x64\blender.exe"     # expor
 # the PMX row of a card: the file in title="", the numbers in the rigspec note (pmx_note_of)
 PMX_NOTE_RE = re.compile(r'(<dt>PMX</dt>\s*<dd><a href="[^"]*" title="([^"]*)">(?:(?!</dd>).)*?'
                          r'<span class="rigspec">)([^<]*?) 骨 · 刚体 [^\s<]+ · 关节 [^\s<]+ · 表情 [^\s<]+', re.S)
+# the game's own names of the models / outfit colours / suits (official_names.py writes it from the game's texts);
+# every card, built or kept from the page, shows its name under the key and the search box finds it (2026-12-26:
+# "星海琉璃" found nothing, the cards only said g03_outfit1)
+NAMES_PATH = os.path.join(HERE, "official_names.json")
+NAMES = {}
+if os.path.isfile(NAMES_PATH):
+    with open(NAMES_PATH, encoding="utf-8") as _handle:
+        NAMES.update(json.load(_handle))
+ONAME_RE = re.compile(r'\n          <div class="oname"[^>]*>.*?</div>')
+ONAME_ATTR_RE = re.compile(r' data-oname="[^"]*"')
+
+
+def card_name(key, kind):
+    """(Chinese, English) name of a card from official_names.json: 角色·套装名, with what our variant / nude card adds
+    in brackets; ("", "") when the game has no name for it."""
+    chars = NAMES.get("characters", {})
+
+    def joined(letter, row, note=""):
+        char = chars.get(letter, {})
+        zh = "·".join(x for x in (char.get("zh", ""), (row or {}).get("zh", "")) if x)
+        en = " · ".join(x for x in (char.get("en", ""), (row or {}).get("en", "")) if x)
+        return (zh + ("（%s）" % note if note and zh else ""), en)
+
+    def model(base):
+        row = NAMES.get("outfits", {}).get(base) or NAMES.get("models", {}).get(base)
+        return joined(base[:1], row) if (row or base[:1] in chars) else ("", "")
+
+    if kind == "suit":
+        row = NAMES.get("suits", {}).get(key)
+        if row:
+            return joined(key[:1], row, row.get("note", ""))
+        if key.endswith("_fm"):
+            return joined(key[:1], None, "魔化部件")
+        return joined(key[:1], None) if key[:1] in chars else ("", "")
+    if kind == "nude":
+        if key.endswith("_hd_nude"):
+            zh, en = model(key[:-len("_hd_nude")])
+            return (zh + "（裸体 / 完整版）", en) if zh else ("", "")
+        if key.endswith("_nk_bs"):
+            return joined(key[:1], None, "魔化裸模" if key.endswith("_fm_nk_bs") else "官方裸模")
+    return model(key)
+
+
+def name_card(card, key, kind):
+    """Put the card's game name under its title row and into data-oname (searched); a name already there is
+    replaced, so a kept card is renamed on every run (and --relayout renames the whole page)."""
+    card = ONAME_RE.sub("", card, count=1)
+    card = ONAME_ATTR_RE.sub("", card, count=1)
+    zh, en = card_name(key, kind)
+    if not zh:
+        return card
+    esc = html.escape
+    card = card.replace('<article class="card"', '<article class="card" data-oname="%s"'
+                        % esc((zh + " " + en).lower()), 1)
+    row = card.find('<div class="titlerow">')
+    end = card.find("</div>", row)
+    if row < 0 or end < 0:
+        return card
+    end += len("</div>")
+    return card[:end] + '\n          <div class="oname" title="%s">%s</div>' % (esc(en), esc(zh)) + card[end:]
 
 
 def parse_args():
@@ -268,6 +328,18 @@ def fix_filled():
     return ()
 
 
+def stub_suit(cid, suit):
+    """The game suit whose stub bundle a suit is read from: itself, or for a variant in suit_overrides.json the suit
+    its "from" names (e01:latex_v2 -> latex, a01:2026xmas_open -> 2026xmas) - a variant has no stub bundle of its
+    own, so the card must not name accessory_components_pc_<id>_suit_<variant>.ab (same rule as suit_bundle.stub_suit)."""
+    try:
+        with open(os.path.join(os.path.dirname(HERE), "suit_overrides.json"), encoding="utf-8") as handle:
+            entry = json.load(handle).get("%s:%s" % (cid, suit))
+    except (OSError, ValueError):
+        return suit
+    return (entry.get("from") if isinstance(entry, dict) else None) or suit
+
+
 def collect_suits(source_root, thumb_dir, force, wanted=everything):
     """Cards for the suits export_suits.py assembled (``_suits/manifest.json``)."""
     manifest_path = os.path.join(source_root, "_suits", "manifest.json")
@@ -310,6 +382,7 @@ def collect_suits(source_root, thumb_dir, force, wanted=everything):
             "family": (entry.get("id") or "?")[:1].upper(),
             "id": entry.get("id") or "",
             "suit": entry.get("suit") or "",
+            "stub": stub_suit(entry.get("id") or "", entry.get("suit") or ""),
             "base": entry.get("base") or "",
             "blend": blend,
             "xps": xps,
@@ -501,7 +574,7 @@ def render_suit_card(suit):
             <h3>{key}</h3>{badges}
           </div>
           <dl>
-            <dt>底模</dt><dd>{base}.fbx + 存根 accessory_components_pc_{id}_suit_{suit}.ab</dd>
+            <dt>底模</dt><dd>{base}.fbx + 存根 accessory_components_pc_{id}_suit_{stub}.ab</dd>
             <dt>blend</dt>
             <dd><a href="{blend_uri}" title="{blend}">{blend}</a>
                 <button class="copy" data-copy="{blend}">复制</button></dd>
@@ -513,7 +586,7 @@ def render_suit_card(suit):
 """.format(search=search_blob, family=esc(suit["family"]), nbytes=suit["blend_size"],
            warn="1" if suit["warnings"] else "0",
            preview=esc(preview_uri), figure=figure, key=esc(suit["key"]),
-           badges=badges, base=esc(suit["base"]), id=esc(suit["id"]), suit=esc(suit["suit"]),
+           badges=badges, base=esc(suit["base"]), id=esc(suit["id"]), stub=esc(suit.get("stub") or suit["suit"]),
            blend_uri=esc(blend_uri), blend=esc(suit["blend"]), pmx_row=pmx_row,
            parts=suit["parts"], dressed=dressed, meshes=suit["meshes"],
            packed=suit["packed"], size=human_size(suit["blend_size"]))
@@ -773,6 +846,7 @@ main {{ padding: 22px 32px 48px; }}
 .body {{ padding: 12px 14px 14px; }}
 .titlerow {{ display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }}
 .titlerow h3 {{ margin: 0; font-size: 15px; font-family: Consolas, monospace; }}
+.oname {{ margin: -4px 0 8px; font-size: 13.5px; font-weight: 600; cursor: help; }}
 .badge {{
   font-size: 11px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; cursor: help;
 }}
@@ -986,6 +1060,12 @@ python scripts\\riseoferos\\html\\make_gallery.py --relayout --recheck-slots "*_
       其余卡片原样留着——D 盘的导出归档到 E 盘后会清掉，只按 D 盘重建会丢掉已经不在 D 盘的模型。
       归档（<code>archive_exports.py roe</code>）再把新卡片的 D 盘链接改到 E 盘。
       <b>缩略图刻意不放进仓库</b>——和其它脚本一样，仓库不收任何游戏素材。</p>
+    <p>卡片编号下面的中文名（如 <code>g03_outfit1</code> 下的「露妃·星海琉璃」）是游戏自己的名字，搜索框也能搜：
+      <code>python scripts\\riseoferos\\official_names.py</code> 从游戏文本（<code>LOCALIZATION_DATASET</code>）读出角色名、
+      战斗服名、觉醒配色名和套装名，写进 <code>html\\official_names.json</code>，生成本页时每张卡片都按它补上
+      （<code>--relayout</code> 也会）。括号里是我们加的说明：裸体 / 完整版、官方裸模、魔化部件、泳装、变体。
+      套装编号和游戏的套装名对不上字面（<code>marry</code> = 纯白誓约），对照表写在 <code>official_names.py</code> 里；
+      游戏出了新套装就在那里加一行。<code>export_new.py</code> 归档前会先刷新这份名字表。</p>
 
     <h3>没有 blend 的 {nomesh_count} 个 ID</h3>
     <p>不是导出失败，是资源本身没有独立网格：只有 <code>chara_bare_pc_&lt;id&gt;_nk.ab</code>
@@ -1014,7 +1094,7 @@ python scripts\\riseoferos\\html\\make_gallery.py --relayout --recheck-slots "*_
     var onlyWarn = warnOnly.classList.contains('on');
     var shown = 0;
     cards.forEach(function (card) {{
-      var ok = (!term || card.dataset.search.indexOf(term) !== -1)
+      var ok = (!term || (card.dataset.search + ' ' + (card.dataset.oname || '')).indexOf(term) !== -1)
         && (!family || card.dataset.family === family)
         && (!kind || card.dataset.kind === kind)
         && (!onlyWarn || card.dataset.warn === '1');
@@ -1156,6 +1236,9 @@ def main():
         ids = {item["key"] for item in nomesh}
         nomesh = sorted(nomesh + [item for item in old_nomesh if item["key"] not in ids],
                         key=lambda item: item["key"])
+    # the game's names on every card, the kept ones too (official_names.json; nothing changes without it)
+    for rec in records + kept:
+        rec["html"] = name_card(rec["html"], rec["key"], rec["kind"])
     # an id a game update gave its mesh (e11, 2026-10-17: rig-only before) has a model card now, not a no-mesh line
     modelled = {rec["key"] for rec in records + kept if rec["kind"] == "model"}
     nomesh = [item for item in nomesh if item["key"] not in modelled]

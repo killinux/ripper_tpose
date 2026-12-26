@@ -14,6 +14,42 @@
 
 ---
 
+## 2026-12-26 — Rise of Eros：伊娜丝·圣夜赠礼「胸罩(开)」版（卡池 A040 的样子）导出成 blend / PMX / XPS；画廊每张卡片补上游戏官方中文名（可搜索）；画廊卡片的变体存根名修正
+
+1. **起因**：用户「ROE又有新模型了，inase的，做成blender，pmx，xps吧」。查 12-25 晚的更新（运行时缓存 48 个文件，
+   安装目录 11-13 以后没变，Steam 没有待更新）：游戏清单比 12-11 只多了 14 项（卡池 A040、横幅、头像、公告图），
+   **没有新的伊娜丝模型包**，`export_new.py --list` 也是 0 个模型 / 0 套套装缺。伊娜丝这边新的只有卡池 A040
+   「伊娜丝˙圣夜赠礼」，就是 12-12 已导出的套装 `a01:2026xmas`。但卡池图（`KV_GachaA040_bg`）穿的是「胸罩(开)」
+   `XmasBraOpen_obj001`，「穿好」规则把它当替代态去掉了，12-12 那版是闭合的 `XmasBra_obj001`。游戏道具表两件
+   都有名字（胸罩(闭) / 胸罩(开)），两种都是正式外观。
+2. **新增**：`suit_overrides.json` 加变体 `a01:2026xmas_open`（`"from": "2026xmas"`，include `XmasBraOpen_obj001`，
+   exclude `XmasBra_obj001`）；`python export_new.py a01:2026xmas_open` 导出 `pc_a01_2026xmas_open`。
+3. **修正**：`html/make_gallery.py` 的套装卡片「底模 + 存根」按套装名拼存根包名，变体会写成不存在的
+   `accessory_components_pc_<id>_suit_<变体>.ab`；新增 `stub_suit()` 按 `"from"` 写（和 `suit_bundle.stub_suit()`
+   同一规则）。已生成页面里 `e01_latex_v2` 卡片的这一行也改了。
+4. **用户操作**：先打开 `E:\game_export\RiseOfEros\Inase\pmx\pc_a01_2026xmas_open\pc_a01_2026xmas_open_bustB.pmx`
+   （bustB = 胸部弹簧版）；Blender 用 `Inase\blend\pc_a01_2026xmas_open\pc_a01_2026xmas_open.blend`，
+   XPS 在 `Inase\xps\pc_a01_2026xmas_open\`。闭合版仍是 12-12 的 `pc_a01_2026xmas`。
+5. **验证**：导出 66 秒，游戏材质 17 个槽 / 保留 1 / 0 错误；PMX 撕裂 0、58 个顶点表情、胸部物理两侧；XPS 20 个网格、
+   缺贴图 0、无权重顶点 0。胸口近景 6 个角度（贴图 + 实体）无穿模；PMX 用 mmd_tools 读回配舞蹈跑物理（4 帧 × 正面 /
+   侧面），带子一直在乳房上方。归档 `archive_exports.py roe --only pc_a01_2026xmas_open`：3 个产物自检 3/3；
+   画廊新卡片 + 缩略图，2,284 个链接 0 缺失、0 个 D 盘链接。对比图在
+   `E:\game_export\RiseOfEros\_hq_trial\更新_1225\`。文档：`docs/roe-suit-assembly.md` 2026-12-26 一节、
+   `scripts/riseoferos/README.md` 变体一条。
+6. **画廊补官方中文名**（用户「画廊也补一下」；之前卡片只写编号，搜「星海琉璃」「圣夜赠礼」都搜不到）：
+   - 新脚本 `scripts/riseoferos/official_names.py`：从游戏文本 `LOCALIZATION_DATASET` 读角色名（CharacterName）、
+     战斗服名（BattleSuitName）、觉醒配色名（BattleSuitOutfit，如 `Luf_3_outfit1_name` = 星海琉璃——12-12 时游戏里还没有）、
+     套装名（AccessorySet，对照表 `SUIT_SETS` 手写；`j01:defeatgod` = 神秘舞娘、`m01:doctor` = 淫欲俏护是按部件对上的）、
+     泳装上衣 / 泳裤名（AccessoryPreview liteswim），写进 `scripts/riseoferos/html/official_names.json`
+     （13 个角色、127 个战斗服、13 个觉醒配色、73 套套装）。`--check` 列出画廊里没有名字的卡片：0 张。
+   - `html/make_gallery.py`：`card_name()` / `name_card()` 给每张卡片（新做的和页面上留着的）在编号下面加一行
+     「角色·名字」，补全裸体 / 裸模 / 魔化部件 / 泳装 / 变体在括号里注明；名字放进 `data-oname`，搜索框一起搜；
+     `--relayout` 也会补名字，不用 D 盘。附录「重新生成本页」加了说明。
+   - `export_new.py` 归档前先跑 `official_names.py`，新模型卡片自动带名字。
+   - 验证：`--relayout` 后 369 张卡片 369 个名字；去掉名字后页面和改之前只差样式一行、搜索一行；2,284 个链接 0 缺失、
+     0 个 D 盘链接；无头 Edge 截图搜「星海琉璃」出 2 张（g03_outfit1 和它的补全裸体卡片）、搜「圣夜赠礼」出 2 张
+     （闭合版和胸罩开）。README「总览网页」一节加了一条。
+
 ## 2026-12-12 — Rise of Eros：12-11 更新的新角色和套装高清导出（a13、m04、g03_outfit1、a01:2026xmas、m01:race）；修三处：补全裸体被紧身衣误导去跟随皮肤、2026 版头发着色器没认出来、新套装的游戏材质数据没重读
 
 1. **起因**：用户「ROE出了新角色，都导出来吧」。12-11 晚的更新下到运行时缓存（410 个文件 / 2.7 GB，安装目录没变）。

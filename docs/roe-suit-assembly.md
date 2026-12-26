@@ -278,3 +278,24 @@ f01 的魔化套里，配件池的羊角和身体自带的角形状、位置完�
   - 产物叫 `pc_e01_latex_v2`。
 - 套装的贴图包现在连 `chara_tex_components_pc_<id>_suit_<suit>_update_N.ab` 一起读：更新常常只把新贴图放进这种
   补丁包。
+
+## 2026-12-26：规则去掉的另一种状态，游戏也单卖 → 也做成变体（`a01:2026xmas_open`）
+
+伊娜丝·圣夜赠礼（`a01:2026xmas`，12-11 更新）的存根里胸罩有两件：`XmasBra_obj001`（4,446 个顶点）和
+`XmasBraOpen_obj001`（3,881 个顶点）。「穿好」规则把带 `Open` 的当成替代态去掉，12-12 导出的是闭合那件。
+12-25 上线的卡池 A040（`gacha_gachaa040.ab` 里的 `KV_GachaA040_bg`）展示的却是开的那件：带子在乳房上方，
+胸部露出来。游戏的道具表里两件各有名字（`ItemName` 表 `Accessory_Ines_26Xmas_XmasBra_name` = 胸罩(闭)，
+`Accessory_Ines_26Xmas_XmasBraOpen_name` = 胸罩(开)），也就是说两种都是能穿出来的正式外观。
+
+- 开的那版写成变体：`suit_overrides.json` 里
+  `"a01:2026xmas_open": {"from": "2026xmas", "include": ["XmasBraOpen_obj001"], "exclude": ["XmasBra_obj001"]}`。
+  `include` 把规则去掉的那件加回来，`exclude` 去掉闭合的；`a01:2026xmas` 本身不用改（规则已经去掉了开的）。
+- 导出：`python export_new.py a01:2026xmas_open`（底模在 D 盘就不再提取，一套 66 秒），产物 `pc_a01_2026xmas_open`
+  （.blend、PMX + bustB、XPS）。
+- 检查：胸口近景 6 个角度（贴图 + 实体）没有穿模；PMX 用 mmd_tools 读回、配舞蹈跑物理（4 帧 × 正面 / 侧面），
+  胸部晃动时带子一直在乳房上方。
+- 怎么判断要不要做变体：被规则当替代态去掉的部件，查一下游戏文字（`LOCALIZATION_DATASET` 的 `ItemName` 表）
+  有没有它自己的道具名，或者卡池 / 公告图穿的是不是它。有，就是一种能穿出来的外观，值得做成变体。
+- 画廊卡片的「底模 + 存根」以前按套装名拼存根包名，变体会写成并不存在的
+  `accessory_components_pc_a01_suit_2026xmas_open.ab`。现在 `make_gallery.stub_suit()` 按 `"from"` 写
+  （规则和 `suit_bundle.stub_suit()` 一样），`e01_latex_v2` 卡片也改过来了。

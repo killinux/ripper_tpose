@@ -129,7 +129,9 @@ python export_new.py i05 --detach            # 放到单独的进程里跑（打
   **不会复制回 E 盘**：h / i 家族在 E 盘上保持非高清（2026-10-02 的约定）。
 - 画廊只更新这次的卡片（`make_gallery.py --only`）。全量重建会把 D 盘上的裸模也做成卡片，而它们不进 E 盘。
 - 套装的变体（同一套衣服换了零件）写在 `suit_overrides.json` 的 `"from"` 里：`e01:latex_v2` 是 latex 套装把粉色
-  紧身衣换成 11-13 更新的 v2（黑色网格纹）。
+  紧身衣换成 11-13 更新的 v2（黑色网格纹）；`a01:2026xmas_open` 是伊娜丝·圣夜赠礼换上「胸罩(开)」（卡池 A040 的样子，
+  `include` 加回规则去掉的 `XmasBraOpen`、`exclude` 去掉闭合的 `XmasBra`）。规则当成替代态去掉的部件，如果游戏道具表里
+  有自己的名字，就是能穿出来的外观，可以这样做成变体（[roe-suit-assembly.md](../../docs/roe-suit-assembly.md) 2026-12-26 一节）。
 
 ### 单独的步骤
 
@@ -603,6 +605,23 @@ python html\make_gallery.py --relayout --recheck-slots "*_fm"   # 用 Blender �
   不再算缺（2026-10-25 起；之前 12 张魔化卡片都标着耳朵缺图，其中 8 张其实早修好了）；
 - `--recheck-slots "*_fm"`（2026-10-25）：页面上留着的套装卡片，按卡片链接的 .blend 用 Blender 重查「缺图」里的部件
   （`slot_textures_blender.py`，只读），已经有颜色贴图的从角标里去掉，全去掉就没有角标；`--blender` 指定 Blender。
+- **卡片上的官方中文名**（2026-12-26）：编号下面一行是游戏自己的名字（`g03_outfit1` → 露妃·星海琉璃，
+  `a01_2026xmas` → 伊娜丝·圣夜赠礼），搜索框能搜中文名和英文名。来源是 `official_names.py`：读游戏文本
+  `%USERPROFILE%\AppData\LocalLow\Pinkcore\Rise of Eros\anvil\LOCALIZATION_DATASET`（每次更新游戏都会重下），
+  写成 `html\official_names.json`（仓库里有一份，别的机器没装游戏也能生成页面）。
+  ```powershell
+  python official_names.py            # 读游戏文本，写 html\official_names.json
+  python official_names.py --check    # 再列出画廊里还没有名字的卡片
+  python html\make_gallery.py --relayout   # 不读 D 盘，把名字补到页面上每张卡片
+  ```
+  - 模型 / 觉醒配色 / 季节款按编号规则对：`suit_<族名>_<N>_name` → `<字母><NN>`，`<族名>_<N>_outfit1_name` →
+    `<字母><NN>_outfit1`，`suit_<族名>_swim_1` → `<字母>_swimsuit01`（halloween、xmas 同理）。
+  - 套装编号是包名，和游戏的套装名字面对不上（`marry` = 纯白誓约，`newyear` = 赤裸流苏），对照表 `SUIT_SETS` 手写在
+    `official_names.py` 里；有两个是按部件对上的：`j01:defeatgod` = 神秘舞娘（头饰、面纱、颈圈……九件一一对应），
+    `m01:doctor` = 淫欲俏护（眼镜、白衬衫、听诊器）。游戏出了新套装就在表里加一行。
+  - 括号里是我们加的说明：补全裸体卡片「（裸体 / 完整版）」、裸模「（官方裸模）/（魔化裸模）」、魔化套装「（魔化部件）」
+    （游戏里没有套装名）、泳装（上衣名 / 泳裤名，来自 `Accessory_<族名>_liteswim_*`）、变体（胸罩开、v2 黑色网格）。
+  - `export_new.py` 归档前会先跑一次 `official_names.py`，新模型的卡片自动带名字。
 
 **版面**（2026-10-25 起）：套装卡片全部在页面下方的「套装」区，按编号排，同一角色的套装挨在一起；顶部「套装 ↓」
 和工具栏「套装区 ↓」跳过去。裸模卡片仍紧跟在各自角色的卡片后面。筛选两个区一起筛，一个区筛空了连标题一起隐藏。

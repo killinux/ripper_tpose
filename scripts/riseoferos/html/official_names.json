@@ -1,0 +1,1215 @@
+{
+ "_comment": "written by official_names.py from the game's LOCALIZATION_DATASET; read by make_gallery.py",
+ "source": "78fc1bf06af04ba50bc25b7f355cc83d68a5e5c5 (2026-12-25 22:16)",
+ "characters": {
+  "a": {
+   "zh": "伊娜丝",
+   "en": "Inase",
+   "ja": "イネース"
+  },
+  "b": {
+   "zh": "卡蒂雅",
+   "en": "Cartilla",
+   "ja": "カティア"
+  },
+  "c": {
+   "zh": "深月美咲",
+   "en": "Misaki",
+   "ja": "深月美咲"
+  },
+  "d": {
+   "zh": "艾琳",
+   "en": "Eileen",
+   "ja": "エリン"
+  },
+  "e": {
+   "zh": "蜜莉安",
+   "en": "Miriam",
+   "ja": "ミリアン"
+  },
+  "f": {
+   "zh": "奥莉拉娜",
+   "en": "Alana",
+   "ja": "オリアナ"
+  },
+  "g": {
+   "zh": "露妃",
+   "en": "Rouffe",
+   "ja": "ルーフ"
+  },
+  "h": {
+   "zh": "芬妮克丝",
+   "en": "Phoenix",
+   "ja": "フェニックス"
+  },
+  "i": {
+   "zh": "瑟菈",
+   "en": "Sera",
+   "ja": "セラ"
+  },
+  "j": {
+   "zh": "琳恩",
+   "en": "Lynn",
+   "ja": "リオン"
+  },
+  "k": {
+   "zh": "克拉拉",
+   "en": "Keleira",
+   "ja": "クララ"
+  },
+  "l": {
+   "zh": "Sweetie Fox",
+   "en": "Sweetie Fox",
+   "ja": "Sweetie Fox"
+  },
+  "m": {
+   "zh": "天乃宫妃",
+   "en": "Amano Miyahi",
+   "ja": "天乃宮妃"
+  }
+ },
+ "models": {
+  "a01": {
+   "zh": "逐理者",
+   "en": "Scholar",
+   "ja": "真理の探究者"
+  },
+  "a02": {
+   "zh": "圣誓者",
+   "en": "Crusader",
+   "ja": "聖なる宣誓者"
+  },
+  "a03": {
+   "zh": "时御者",
+   "en": "Timekeeper",
+   "ja": "時を越える者"
+  },
+  "a04": {
+   "zh": "智谕者",
+   "en": "Arbiter",
+   "ja": "知恵深き者"
+  },
+  "a05": {
+   "zh": "窜影者",
+   "en": "Nightcrawler",
+   "ja": "影に潜む者"
+  },
+  "a06": {
+   "zh": "审音者",
+   "en": "Auditioner",
+   "ja": "奏でる者"
+  },
+  "a07": {
+   "zh": "夺心者",
+   "en": "Heart Stealer",
+   "ja": "心を奪う者"
+  },
+  "a08": {
+   "zh": "嫉妒女神",
+   "en": "The Goddess of Envy",
+   "ja": "嫉妬の女神"
+  },
+  "a09": {
+   "zh": "福音者",
+   "en": "Blesser",
+   "ja": "福音者"
+  },
+  "a10": {
+   "zh": "探秘者",
+   "en": "Secret Seeker",
+   "ja": "探求者"
+  },
+  "a11": {
+   "zh": "噬界者",
+   "en": "World Devourer",
+   "ja": "世界を喰らう者"
+  },
+  "a12": {
+   "zh": "狱恋者",
+   "en": "Psycho Lover",
+   "ja": "狂愛者"
+  },
+  "a13": {
+   "zh": "圣狩者",
+   "en": "O Holy Hunter",
+   "ja": "聖を狩る者"
+  },
+  "a_swimsuit01": {
+   "zh": "洁律者",
+   "en": "Purifier",
+   "ja": "潔律なる者"
+  },
+  "b01": {
+   "zh": "幽夜女爵",
+   "en": "Dark Countess",
+   "ja": "幽闇の女傑"
+  },
+  "b02": {
+   "zh": "白蔷礼装",
+   "en": "White Rose",
+   "ja": "白薔薇のドレス"
+  },
+  "b03": {
+   "zh": "迅梦飞影",
+   "en": "Shadowswift",
+   "ja": "夢を飛ぶ影"
+  },
+  "b04": {
+   "zh": "荆棘之夜",
+   "en": "Vesperthorn",
+   "ja": "いばらの夜"
+  },
+  "b05": {
+   "zh": "白浪浮花",
+   "en": "Whitewater Blossom",
+   "ja": "白波に浮かぶ花"
+  },
+  "b06": {
+   "zh": "纯白恋曲",
+   "en": "Pure White Love Song",
+   "ja": "純白な恋歌"
+  },
+  "b07": {
+   "zh": "圣弑神使",
+   "en": "Holy Slayer",
+   "ja": "聖殺神の使い"
+  },
+  "b08": {
+   "zh": "蜃影女神",
+   "en": "The Goddess of Mirages",
+   "ja": "蜃気楼の女神"
+  },
+  "b09": {
+   "zh": "胡牌女神",
+   "en": "Agari Goddess",
+   "ja": "アガリの女神"
+  },
+  "b10": {
+   "zh": "摸金丽影",
+   "en": "Tombshadow",
+   "ja": "黄金の狩人"
+  },
+  "b11": {
+   "zh": "虚幻叛客",
+   "en": "Illusory Renegade",
+   "ja": "幻の反逆者"
+  },
+  "b12": {
+   "zh": "怪盗女仆",
+   "en": "Phantom Thief Maid",
+   "ja": "怪盗メイド"
+  },
+  "b13": {
+   "zh": "千面杀神",
+   "en": "Thousand-Faced Killer",
+   "ja": "千面の殺神"
+  },
+  "b14": {
+   "zh": "倩丽仙影",
+   "en": "Celestial Elegance",
+   "ja": "麗しき仙影"
+  },
+  "b_halloween01": {
+   "zh": "鲜血女爵",
+   "en": "Crimson Marquise",
+   "ja": "鮮血のデイム"
+  },
+  "c01": {
+   "zh": "祈月",
+   "en": "Harvest Moon",
+   "ja": "月への祈り"
+  },
+  "c02": {
+   "zh": "胧月",
+   "en": "Blood Moon",
+   "ja": "朧月夜"
+  },
+  "c03": {
+   "zh": "新月",
+   "en": "New Moon",
+   "ja": "朔日の装い"
+  },
+  "c04": {
+   "zh": "墨月",
+   "en": "Midnight Moon",
+   "ja": "煙月"
+  },
+  "c05": {
+   "zh": "极月",
+   "en": "Full Moon",
+   "ja": "極みの月"
+  },
+  "c06": {
+   "zh": "净月",
+   "en": "Pure Moon",
+   "ja": "浄の月"
+  },
+  "c07": {
+   "zh": "御月",
+   "en": "Imperial Moon",
+   "ja": "御月"
+  },
+  "c08": {
+   "zh": "圣盾骑士",
+   "en": "Knight of the Holy Shield",
+   "ja": "聖盾騎士"
+  },
+  "c09": {
+   "zh": "鸣月",
+   "en": "Mooncaller",
+   "ja": "鳴る月"
+  },
+  "c10": {
+   "zh": "初雪无垢",
+   "en": "Stainless First Snow",
+   "ja": "初雪の無垢"
+  },
+  "c_swimsuit01": {
+   "zh": "荷月",
+   "en": "Super Moon",
+   "ja": "常夏月"
+  },
+  "d01": {
+   "zh": "蝶之幻",
+   "en": "Butterfly Dream",
+   "ja": "蝶の幻"
+  },
+  "d02": {
+   "zh": "光之耀",
+   "en": "Dazzlebright",
+   "ja": "飛躍する光"
+  },
+  "d03": {
+   "zh": "兔之舞",
+   "en": "Bunny Hop",
+   "ja": "兎の舞"
+  },
+  "d04": {
+   "zh": "龙之吟",
+   "en": "Dragon's Cry",
+   "ja": "龍の歌声"
+  },
+  "d05": {
+   "zh": "霜之华",
+   "en": "Frostblossom",
+   "ja": "氷の華"
+  },
+  "d06": {
+   "zh": "深海歌姬",
+   "en": "Deep Sea Diva",
+   "ja": "深海の歌姫"
+  },
+  "d07": {
+   "zh": "自摸天后",
+   "en": "Self-Draw Queen",
+   "ja": "ツモの女王"
+  },
+  "d08": {
+   "zh": "灵籁祭司",
+   "en": "Priestess of Resonant Souls",
+   "ja": "霊音祭司"
+  },
+  "d09": {
+   "zh": "天音女神",
+   "en": "The Goddess of Musick",
+   "ja": "天音の女神"
+  },
+  "d_halloween01": {
+   "zh": "巫之秘",
+   "en": "Witch's Secret",
+   "ja": "神秘の巫女"
+  },
+  "d_swimsuit01": {
+   "zh": "夏之诱",
+   "en": "Summerlust",
+   "ja": "夏に誘われて"
+  },
+  "e01": {
+   "zh": "惑心迷魅",
+   "en": "Enchantress",
+   "ja": "魅惑のレディ"
+  },
+  "e02": {
+   "zh": "丰饶巫祭",
+   "en": "Fantasia",
+   "ja": "豊穣の祭り"
+  },
+  "e03": {
+   "zh": "腥红魅狐",
+   "en": "Red Hot Fox",
+   "ja": "鮮血の妖狐"
+  },
+  "e04": {
+   "zh": "魔王撒旦",
+   "en": "Archdemon Satan",
+   "ja": "魔王サタン"
+  },
+  "e05": {
+   "zh": "玉面天狐",
+   "en": "Celestial Fox",
+   "ja": "玉顔の天狐"
+  },
+  "e06": {
+   "zh": "翠浪风华",
+   "en": "Emerald Elegance",
+   "ja": "翡翠の風華"
+  },
+  "e07": {
+   "zh": "边陲灾星",
+   "en": "Frontier Calamity",
+   "ja": "辺境の熒惑"
+  },
+  "e08": {
+   "zh": "纯白誓言",
+   "en": "Pure White Oath",
+   "ja": "純白の誓い"
+  },
+  "e09": {
+   "zh": "光耀舞姬",
+   "en": "Radiant Dancer",
+   "ja": "輝く舞姫"
+  },
+  "e10": {
+   "zh": "绝命侍奉",
+   "en": "Doomed Loyalty",
+   "ja": "絶対奉仕"
+  },
+  "e11": {
+   "zh": "镜华女神",
+   "en": "The Goddess of Splendor",
+   "ja": "鏡の女神"
+  },
+  "e_xmas01": {
+   "zh": "圣夜女王",
+   "en": "Queen of Christmas Eve",
+   "ja": "聖夜の女王"
+  },
+  "f01": {
+   "zh": "贞洁律者",
+   "en": "Chaste Justice",
+   "ja": "純潔の修道女"
+  },
+  "f02": {
+   "zh": "恶魔甜心",
+   "en": "Devil's Cheesecake",
+   "ja": "デビルズハート"
+  },
+  "f03": {
+   "zh": "铁械战兔",
+   "en": "Steelhare",
+   "ja": "メタルラビット"
+  },
+  "f04": {
+   "zh": "永焰朱鸟",
+   "en": "Flame Falcon",
+   "ja": "紅蓮の朱雀"
+  },
+  "f05": {
+   "zh": "魔王巴尔",
+   "en": "Archdemon Ba'al",
+   "ja": "魔王バル"
+  },
+  "f06": {
+   "zh": "御灵神探",
+   "en": "Spirit Detective",
+   "ja": "御霊の探偵"
+  },
+  "f07": {
+   "zh": "异尸鬼妃",
+   "en": "Aberrant Corpse",
+   "ja": "異屍の鬼妃"
+  },
+  "f08": {
+   "zh": "黑翼★诺雅",
+   "en": "Blackwing ★ Noir",
+   "ja": "ブラックウィング★ノラ"
+  },
+  "f09": {
+   "zh": "冰酿精选",
+   "en": "Ice-Brewed Selection",
+   "ja": "氷釀の美酒"
+  },
+  "f10": {
+   "zh": "傲骨飞将",
+   "en": "Proud General",
+   "ja": "不屈の将"
+  },
+  "f11": {
+   "zh": "洁白俪影",
+   "en": "White Veil",
+   "ja": "潔白な美影"
+  },
+  "f13": {
+   "zh": "幽魅魔使",
+   "en": "Ghostly Enchantress",
+   "ja": "幽夢の魔法使い"
+  },
+  "f_swimsuit01": {
+   "zh": "仲夏幻梦",
+   "en": "Midsummer",
+   "ja": "炎夏の幻夢"
+  },
+  "f_xmas01": {
+   "zh": "诱情之礼",
+   "en": "Tempting Tidings",
+   "ja": "煽情のギフト"
+  },
+  "g01": {
+   "zh": "白玉仪装",
+   "en": "White Jade Sash",
+   "ja": "白い宝玉"
+  },
+  "g02": {
+   "zh": "黑曜战衣",
+   "en": "Obsidian Armor",
+   "ja": "黒曜の戦衣"
+  },
+  "g03": {
+   "zh": "墨染金香",
+   "en": "Inked Gold",
+   "ja": "ブラック&ゴールド"
+  },
+  "g04": {
+   "zh": "彪艳旗装",
+   "en": "Tigerstripe",
+   "ja": "妖艶な唐衣"
+  },
+  "g05": {
+   "zh": "丰收圣女",
+   "en": "Harvest Maiden",
+   "ja": "豊作聖女"
+  },
+  "g06": {
+   "zh": "雪风君临",
+   "en": "Empress of Snows",
+   "ja": "迫る雪吹"
+  },
+  "g07": {
+   "zh": "浓情赠礼",
+   "en": "Passionate Gift",
+   "ja": "濃情の贈り物"
+  },
+  "g08": {
+   "zh": "皎绫丽装",
+   "en": "Glistening Grace",
+   "ja": "麗しい潔白"
+  },
+  "g09": {
+   "zh": "爱之女神",
+   "en": "The Goddess of Love",
+   "ja": "愛の女神"
+  },
+  "g10": {
+   "zh": "大魔法师",
+   "en": "Grand Magician",
+   "ja": "大魔法使い"
+  },
+  "g11": {
+   "zh": "私房天使",
+   "en": "Secret Angel",
+   "ja": "秘密の天使"
+  },
+  "g12": {
+   "zh": "白耀圣铠",
+   "en": "Radiant Holy Armor",
+   "ja": "輝く聖鎧"
+  },
+  "g13": {
+   "zh": "血月战鬼",
+   "en": "Blood Moon Berserker",
+   "ja": "血月の戦鬼"
+  },
+  "h01": {
+   "zh": "红帽精灵",
+   "en": "Red Rider",
+   "ja": "赤ずきんの精霊"
+  },
+  "h02": {
+   "zh": "仙境奇想",
+   "en": "Wondersuit",
+   "ja": "仙境の乙女"
+  },
+  "h03": {
+   "zh": "梦魇舞者",
+   "en": "Night Stepper",
+   "ja": "悪夢の踊り子"
+  },
+  "h04": {
+   "zh": "风雅御藏",
+   "en": "Zashiki-Warashi",
+   "ja": "華麗なる隠れ家"
+  },
+  "h05": {
+   "zh": "嬉春",
+   "en": "Spring Joy",
+   "ja": "春遊"
+  },
+  "h06": {
+   "zh": "魅影无形",
+   "en": "Ethereal Phantom",
+   "ja": "無形の幻影"
+  },
+  "h07": {
+   "zh": "魔法♥萝莎",
+   "en": "Magic ♥ Rosa",
+   "ja": "マジカル♥ローザ"
+  },
+  "h08": {
+   "zh": "苍穹浩瀚",
+   "en": "Vast Firmament",
+   "ja": "広大な蒼穹"
+  },
+  "h09": {
+   "zh": "宠溺女神",
+   "en": "The Goddess of Indulgence",
+   "ja": "盲愛の女神"
+  },
+  "h_xmas01": {
+   "zh": "烂漫精灵",
+   "en": "Mademoiself",
+   "ja": "美しき精霊"
+  },
+  "i01": {
+   "zh": "混沌罪火",
+   "en": "Chaos Flame",
+   "ja": "混沌の罪火"
+  },
+  "i02": {
+   "zh": "猛虎啸铁",
+   "en": "Iron Tigress",
+   "ja": "鉄の猛虎"
+  },
+  "i03": {
+   "zh": "幻沫泡影",
+   "en": "Frothing Fantasy",
+   "ja": "幻影の泡沫"
+  },
+  "i04": {
+   "zh": "荆棘圣女",
+   "en": "Thorned Saintess",
+   "ja": "イバラの聖女"
+  },
+  "i05": {
+   "zh": "不朽幽魂",
+   "en": "Immortal Spectre",
+   "ja": "不朽の霊魂"
+  },
+  "j01": {
+   "zh": "仙姿俪影",
+   "en": "Divine Grace",
+   "ja": "仙姿麗影"
+  },
+  "j02": {
+   "zh": "夜之女王",
+   "en": "Queen of the Night",
+   "ja": "夜の女王"
+  },
+  "j03": {
+   "zh": "怒涛海贼",
+   "en": "Furious Pirate",
+   "ja": "怒涛の海賊"
+  },
+  "j04": {
+   "zh": "灵恩满溢",
+   "en": "Overflowing Grace",
+   "ja": "零れる恩恵"
+  },
+  "j05": {
+   "zh": "瑶华盛放",
+   "en": "Radiant Blossom",
+   "ja": "瑶華繚乱"
+  },
+  "j06": {
+   "zh": "高雅绽放",
+   "en": "Elegant Bloom",
+   "ja": "高雅満開"
+  },
+  "j07": {
+   "zh": "彼岸毒花",
+   "en": "Deathblossom",
+   "ja": "彼岸の毒花"
+  },
+  "j08": {
+   "zh": "赤血霸王",
+   "en": "Crimson Overlord",
+   "ja": "紅血の覇王"
+  },
+  "j09": {
+   "zh": "御血暗姬",
+   "en": "Blood Empress",
+   "ja": "御血の闇姫"
+  },
+  "j10": {
+   "zh": "深渊攫取",
+   "en": "Abyssal Grasp",
+   "ja": "深淵奪取"
+  },
+  "k01": {
+   "zh": "灵秀芳眸",
+   "en": "Ethereal Gaze",
+   "ja": "明眸の麗人"
+  },
+  "k02": {
+   "zh": "纯洁盛开",
+   "en": "Pure Blossom",
+   "ja": "純潔なる花盛り"
+  },
+  "k03": {
+   "zh": "堕罪邪眼",
+   "en": "Eye of Lilith",
+   "ja": "堕罪の邪眼"
+  },
+  "k04": {
+   "zh": "赎罪之瞳",
+   "en": "Eye of Atonement",
+   "ja": "贖罪の瞳"
+  },
+  "k05": {
+   "zh": "灵诞灿星",
+   "en": "Vespermas Star",
+   "ja": "霊誕の輝く星"
+  },
+  "k06": {
+   "zh": "苍白侠影",
+   "en": "Pale Blade",
+   "ja": "蒼白き侠影"
+  },
+  "k07": {
+   "zh": "骨血朱纹",
+   "en": "Crimson Sigils",
+   "ja": "血骨の朱紋"
+  },
+  "l01": {
+   "zh": "极乐甜心",
+   "en": "Blissful Sweetheart",
+   "ja": "極楽スイート"
+  },
+  "m01": {
+   "zh": "晓世之愈",
+   "en": "Dawn Cure",
+   "ja": "黎明の癒やし"
+  },
+  "m02": {
+   "zh": "寂静之冕",
+   "en": "Crown of Silence",
+   "ja": "静寂の冠"
+  },
+  "m03": {
+   "zh": "净世羽裳",
+   "en": "Plumes of Salvation",
+   "ja": "浄世の羽衣"
+  },
+  "m04": {
+   "zh": "圣槌祈铃",
+   "en": "Jingle Bells",
+   "ja": "祈り鈴の聖槌"
+  }
+ },
+ "outfits": {
+  "a08_outfit1": {
+   "zh": "黑铁蔷薇",
+   "en": "Black Iron Rose",
+   "ja": "黒鉄の薔薇"
+  },
+  "b08_outfit1": {
+   "zh": "晨曦辉煌",
+   "en": "Glorious Dawn",
+   "ja": "朝日の輝き"
+  },
+  "b14_outfit1": {
+   "zh": "绯焰流光",
+   "en": "Crimson Flame",
+   "ja": "緋炎の流光"
+  },
+  "c09_outfit1": {
+   "zh": "银月鸣弦",
+   "en": "Silver Moon Strumming",
+   "ja": "銀月の鳴弦"
+  },
+  "f05_outfit1": {
+   "zh": "幽冥夜纱",
+   "en": "Nether Veil",
+   "ja": "幽冥の夜のヴェール"
+  },
+  "g03_outfit1": {
+   "zh": "星海琉璃",
+   "en": "Starlit Lapis",
+   "ja": "スターリーラピス"
+  },
+  "g04_outfit1": {
+   "zh": "幽夜暗香",
+   "en": "Nightshade Scent",
+   "ja": "幽夜の暗香"
+  },
+  "g12_outfit1": {
+   "zh": "断罪冥煌",
+   "en": "Underworld Decree",
+   "ja": "断罪の姫"
+  },
+  "h08_outfit1": {
+   "zh": "黑凤凰",
+   "en": "Black Fushicho",
+   "ja": "黒鳳凰"
+  },
+  "i05_outfit1": {
+   "zh": "赤夜挽歌",
+   "en": "Scarlet Requiem",
+   "ja": "紅夜の挽歌"
+  },
+  "j07_outfit1": {
+   "zh": "九幽幻梦",
+   "en": "Phantom Dream",
+   "ja": "九幽の夢幻"
+  },
+  "k04_outfit1": {
+   "zh": "圣白禁锢",
+   "en": "Immaculate Cage",
+   "ja": "聖白の禁錮"
+  },
+  "m01_outfit1": {
+   "zh": "朱弦圣谕",
+   "en": "Sacred Decree",
+   "ja": "朱弦の神託"
+  }
+ },
+ "suits": {
+  "a01_2026xmas": {
+   "zh": "圣夜赠礼",
+   "en": "Holy Night Gift",
+   "ja": "聖夜のギフト",
+   "note": ""
+  },
+  "a01_2026xmas_open": {
+   "zh": "圣夜赠礼",
+   "en": "Holy Night Gift",
+   "ja": "聖夜のギフト",
+   "note": "胸罩开"
+  },
+  "a01_marry": {
+   "zh": "纯白誓约",
+   "en": "Pure White Vow",
+   "ja": "白き誓約",
+   "note": ""
+  },
+  "a01_sleepwear": {
+   "zh": "薄纱情人",
+   "en": "Sheer Lover",
+   "ja": "薄衣の恋人",
+   "note": ""
+  },
+  "a01_swim": {
+   "zh": "黑曜谜网 / 黑曜微镂",
+   "en": "Obsidian Mesh / Obsidian Cutout",
+   "ja": "黒曜フロントクロス / 黒曜ダブルストラップ",
+   "note": "泳装"
+  },
+  "a01_swimsuit": {
+   "zh": "黑曜谜网 / 黑曜微镂",
+   "en": "Obsidian Mesh / Obsidian Cutout",
+   "ja": "黒曜フロントクロス / 黒曜ダブルストラップ",
+   "note": "泳装"
+  },
+  "a01_teacher": {
+   "zh": "调教师",
+   "en": "Instructor",
+   "ja": "調教師",
+   "note": ""
+  },
+  "b01_catwoman": {
+   "zh": "灵猫舞姿",
+   "en": "Kitty Cat",
+   "ja": "キャットダンス",
+   "note": ""
+  },
+  "b01_jeans": {
+   "zh": "丹宁牛仔",
+   "en": "Denim Hotpants",
+   "ja": "デニム",
+   "note": ""
+  },
+  "b01_newyear": {
+   "zh": "赤裸流苏",
+   "en": "Naked Tassels",
+   "ja": "ベアフリンジ",
+   "note": ""
+  },
+  "b01_police": {
+   "zh": "性感女警",
+   "en": "Sexy Cop",
+   "ja": "セクシーポリス",
+   "note": ""
+  },
+  "b01_swim": {
+   "zh": "黑色幻梦 / 黑色魅影",
+   "en": "Dark Fantasy / Dark Phantom",
+   "ja": "ブラックファンタジア / ブラックシャドウ",
+   "note": "泳装"
+  },
+  "b01_swimsuit": {
+   "zh": "黑色幻梦 / 黑色魅影",
+   "en": "Dark Fantasy / Dark Phantom",
+   "ja": "ブラックファンタジア / ブラックシャドウ",
+   "note": "泳装"
+  },
+  "b01_wulin": {
+   "zh": "蜃花照影",
+   "en": "Phantom Blossom",
+   "ja": "蜃花の照影",
+   "note": ""
+  },
+  "c01_bohemia": {
+   "zh": "织梦海滩",
+   "en": "Dream-Weaving Beach",
+   "ja": "夢幻ビーチ",
+   "note": ""
+  },
+  "c01_prisoner": {
+   "zh": "专属囚犯",
+   "en": "Private Prisoner",
+   "ja": "特別囚人",
+   "note": ""
+  },
+  "c01_student": {
+   "zh": "青春回忆",
+   "en": "Youthful Memories",
+   "ja": "青春の思い出",
+   "note": ""
+  },
+  "c01_swim": {
+   "zh": "蔚蓝雅结 / 蔚蓝巧缚",
+   "en": "Azure Knot / Azure Bind",
+   "ja": "インディゴリボン / インディゴタイアップ",
+   "note": "泳装"
+  },
+  "c01_swimsuit": {
+   "zh": "蔚蓝雅结 / 蔚蓝巧缚",
+   "en": "Azure Knot / Azure Bind",
+   "ja": "インディゴリボン / インディゴタイアップ",
+   "note": "泳装"
+  },
+  "d01_archer": {
+   "zh": "一箭穿心",
+   "en": "Heartpiercer",
+   "ja": "ハートのキューピット",
+   "note": ""
+  },
+  "d01_sm": {
+   "zh": "铁血魔后",
+   "en": "Iron Demon Queen",
+   "ja": "鉄血の魔王妃",
+   "note": ""
+  },
+  "d01_succubus": {
+   "zh": "魅魔之吻",
+   "en": "Succubus Kiss",
+   "ja": "サキュバスのキス",
+   "note": ""
+  },
+  "d01_swim": {
+   "zh": "盛夏碧影 / 湖光碧影",
+   "en": "Midsummer Shade / Lake Reflection",
+   "ja": "エメラルドサマー / エメラルドレイク",
+   "note": "泳装"
+  },
+  "d01_swimsuit": {
+   "zh": "盛夏碧影 / 湖光碧影",
+   "en": "Midsummer Shade / Lake Reflection",
+   "ja": "エメラルドサマー / エメラルドレイク",
+   "note": "泳装"
+  },
+  "e01_latex": {
+   "zh": "红粉搜查官",
+   "en": "Inspector Pink",
+   "ja": "ピンクの捜査官",
+   "note": ""
+  },
+  "e01_latex_v2": {
+   "zh": "红粉搜查官",
+   "en": "Inspector Pink",
+   "ja": "ピンクの捜査官",
+   "note": "v2 黑色网格"
+  },
+  "e01_nurse": {
+   "zh": "妖媚护士",
+   "en": "Enchanting Nurse",
+   "ja": "お色気ナース",
+   "note": ""
+  },
+  "e01_sm": {
+   "zh": "情欲调教",
+   "en": "Erotic Discipline",
+   "ja": "情欲調教",
+   "note": ""
+  },
+  "e01_swim": {
+   "zh": "深海俪影 / 深海碧波",
+   "en": "Deepsea Shadow / Deepsea Waves",
+   "ja": "ネイビーエレガンス / ネイビーウェーブ",
+   "note": "泳装"
+  },
+  "e01_swimsuit": {
+   "zh": "深海俪影 / 深海碧波",
+   "en": "Deepsea Shadow / Deepsea Waves",
+   "ja": "ネイビーエレガンス / ネイビーウェーブ",
+   "note": "泳装"
+  },
+  "f01_2024_xmas": {
+   "zh": "绯红礼物",
+   "en": "Scarlet Gift",
+   "ja": "スカーレッド",
+   "note": ""
+  },
+  "f01_cow": {
+   "zh": "哞哞女仆",
+   "en": "Maidservant",
+   "ja": "モーモーメイド",
+   "note": ""
+  },
+  "f01_maid": {
+   "zh": "女仆魅惑",
+   "en": "Maid Enchantment",
+   "ja": "魅惑メイド",
+   "note": ""
+  },
+  "f01_newyear": {
+   "zh": "新春猫仆",
+   "en": "Spring Cat Maid",
+   "ja": "新春ネコメイド",
+   "note": ""
+  },
+  "f01_oni": {
+   "zh": "恶鬼祓除",
+   "en": "Exorcist",
+   "ja": "悪鬼退散",
+   "note": ""
+  },
+  "f01_swim": {
+   "zh": "纯净诱惑 / 纯净誓约",
+   "en": "Pure Temptation / Pure Vow",
+   "ja": "ピュアテンプテーション / ピュアプロミス",
+   "note": "泳装"
+  },
+  "f01_swimsuit": {
+   "zh": "纯净诱惑 / 纯净誓约",
+   "en": "Pure Temptation / Pure Vow",
+   "ja": "ピュアテンプテーション / ピュアプロミス",
+   "note": "泳装"
+  },
+  "g01_2025_rabbitgirl": {
+   "zh": "白兔女郎",
+   "en": "Bunny Girl",
+   "ja": "バニーガール",
+   "note": ""
+  },
+  "g01_bride": {
+   "zh": "纯洁新娘",
+   "en": "Pure Bride",
+   "ja": "純潔な新婦",
+   "note": ""
+  },
+  "g01_secretary": {
+   "zh": "绝艳特助",
+   "en": "Exquisite Assistant",
+   "ja": "妖艶な秘書",
+   "note": ""
+  },
+  "g01_sleepwear": {
+   "zh": "贤妻良母",
+   "en": "Devoted Wife",
+   "ja": "良妻賢母",
+   "note": ""
+  },
+  "g01_sweater": {
+   "zh": "童贞杀手",
+   "en": "Virgin Killer",
+   "ja": "童貞キラー",
+   "note": ""
+  },
+  "g01_swim": {
+   "zh": "流光白领 / 流光魅惑",
+   "en": "Radiant Collar / Radiant Allure",
+   "ja": "グロウホワイト / グロウチャーム",
+   "note": "泳装"
+  },
+  "g01_swimsuit": {
+   "zh": "流光白领 / 流光魅惑",
+   "en": "Radiant Collar / Radiant Allure",
+   "ja": "グロウホワイト / グロウチャーム",
+   "note": "泳装"
+  },
+  "g01_yoga": {
+   "zh": "魅惑教练",
+   "en": "Enchanting Coach",
+   "ja": "魅惑のインストラクター",
+   "note": ""
+  },
+  "h01_nurse": {
+   "zh": "调皮护士",
+   "en": "Mischievous Nurse",
+   "ja": "いたずらナース",
+   "note": ""
+  },
+  "h01_swim": {
+   "zh": "海军蓝调 / 镂空蓝调",
+   "en": "Navy Blues / Cutout Blues",
+   "ja": "セーラーブルー / オープンブルー",
+   "note": "泳装"
+  },
+  "h01_swimsuit": {
+   "zh": "海军蓝调 / 镂空蓝调",
+   "en": "Navy Blues / Cutout Blues",
+   "ja": "セーラーブルー / オープンブルー",
+   "note": "泳装"
+  },
+  "i01_sailor": {
+   "zh": "娇蛮学生",
+   "en": "Spoiled Student",
+   "ja": "ツンデレ学生",
+   "note": ""
+  },
+  "i01_swim": {
+   "zh": "绯红金环 / 绯红心机",
+   "en": "Crimson Halo / Scarlet Scheme",
+   "ja": "クリムゾンリング / クリムゾンシークレット",
+   "note": "泳装"
+  },
+  "i01_swimsuit": {
+   "zh": "绯红金环 / 绯红心机",
+   "en": "Crimson Halo / Scarlet Scheme",
+   "ja": "クリムゾンリング / クリムゾンシークレット",
+   "note": "泳装"
+  },
+  "j01_2025_newyear": {
+   "zh": "魅惑肚兜",
+   "en": "Enchanting Corset",
+   "ja": "セクシーエプロン",
+   "note": ""
+  },
+  "j01_coffeegirl": {
+   "zh": "手冲达人",
+   "en": "Master Barista",
+   "ja": "バリスタ",
+   "note": ""
+  },
+  "j01_defeatgod": {
+   "zh": "神秘舞娘",
+   "en": "Mysterious Dancer",
+   "ja": "謎の踊り子",
+   "note": ""
+  },
+  "j01_idol": {
+   "zh": "超级爱豆",
+   "en": "Super Idol",
+   "ja": "スーパーアイドル",
+   "note": ""
+  },
+  "j01_prouniform": {
+   "zh": "冷艳主管",
+   "en": "Icy Supervisor",
+   "ja": "冷酷な上司",
+   "note": ""
+  },
+  "j01_racequeen": {
+   "zh": "赛车皇后",
+   "en": "Racing Queen",
+   "ja": "レースクイーン",
+   "note": ""
+  },
+  "j01_stewardess": {
+   "zh": "空服专员",
+   "en": "Flight Attendant",
+   "ja": "キャビンアテンダント",
+   "note": ""
+  },
+  "j01_swim": {
+   "zh": "玫瑰柔情 / 玫瑰秘境",
+   "en": "Tender Rose / Rose Haven",
+   "ja": "ローズロマンス / ローズシークレット",
+   "note": "泳装"
+  },
+  "j01_swimsuit": {
+   "zh": "玫瑰柔情 / 玫瑰秘境",
+   "en": "Tender Rose / Rose Haven",
+   "ja": "ローズロマンス / ローズシークレット",
+   "note": "泳装"
+  },
+  "k01_2025xmas": {
+   "zh": "圣诞灵兔",
+   "en": "Christmas Bunny",
+   "ja": "クリスマスラビット",
+   "note": ""
+  },
+  "k01_combat": {
+   "zh": "夜战娇娃",
+   "en": "Night Temptress",
+   "ja": "ナイトバトル",
+   "note": ""
+  },
+  "k01_swim": {
+   "zh": "粉恋夏季 / 粉恋鎏金",
+   "en": "Pink Summer / Pink Giltz",
+   "ja": "ピンクサマー / ピンクゴールド",
+   "note": "泳装"
+  },
+  "k01_swimsuit": {
+   "zh": "粉恋夏季 / 粉恋鎏金",
+   "en": "Pink Summer / Pink Giltz",
+   "ja": "ピンクサマー / ピンクゴールド",
+   "note": "泳装"
+  },
+  "k01_weddingdress": {
+   "zh": "洁白诱惑",
+   "en": "Pure Temptation",
+   "ja": "純白の誘惑",
+   "note": ""
+  },
+  "l01_swim": {
+   "zh": "比基尼上衣 / 比基尼泳裤",
+   "en": "Bikini Top / Bikini Bottom",
+   "ja": "ビキニトップス / ビキニボトム",
+   "note": "泳装"
+  },
+  "l01_swimsuit": {
+   "zh": "比基尼上衣 / 比基尼泳裤",
+   "en": "Bikini Top / Bikini Bottom",
+   "ja": "ビキニトップス / ビキニボトム",
+   "note": "泳装"
+  },
+  "l01_visualkei": {
+   "zh": "性感狐狸",
+   "en": "Sultry Vixen",
+   "ja": "セクシーフォックス",
+   "note": ""
+  },
+  "m01_doctor": {
+   "zh": "淫欲俏护",
+   "en": "Lustful Nurse",
+   "ja": "色欲ナース",
+   "note": ""
+  },
+  "m01_maid": {
+   "zh": "纯欲服侍",
+   "en": "Lustful Service",
+   "ja": "純欲奉仕",
+   "note": ""
+  },
+  "m01_race": {
+   "zh": "狂野魅影",
+   "en": "Wild Phantom",
+   "ja": "サベージファントム",
+   "note": ""
+  },
+  "m01_swim": {
+   "zh": "裸色微光 / 丝柔蜜语",
+   "en": "Nude Glimmer / Soft Whisper",
+   "ja": "ヌードグロウ / シルキースウィート",
+   "note": "泳装"
+  },
+  "m01_swimsuit": {
+   "zh": "裸色微光 / 丝柔蜜语",
+   "en": "Nude Glimmer / Soft Whisper",
+   "ja": "ヌードグロウ / シルキースウィート",
+   "note": "泳装"
+  }
+ }
+}

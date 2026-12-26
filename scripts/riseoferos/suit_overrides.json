@@ -1,5 +1,15 @@
 {
   "_comment": "Per-suit corrections to suit_bundle.select_dressed: key '<id>:<suit>', 'include' re-adds stub roots the rules dropped, 'exclude' drops roots the rules kept (root names as printed by suit_bundle.py / export_suits.py). Decided by looking at the previews.",
+  "a01:2026xmas_open": {
+    "from": "2026xmas",
+    "include": [
+      "XmasBraOpen_obj001"
+    ],
+    "exclude": [
+      "XmasBra_obj001"
+    ],
+    "_why": "the Holy Night Gift set with the OPEN bra: the game sells both states (items Accessory_Ines_26Xmas_XmasBra = bra closed, _XmasBraOpen = bra open) and its gacha A040 banner (12-25, KV_GachaA040_bg) shows the open one; the rules drop XmasBraOpen as an alternate state, so a01:2026xmas keeps the closed bra"
+  },
   "c01:student": {
     "exclude": [
       "LWhiteStocking_obj001",

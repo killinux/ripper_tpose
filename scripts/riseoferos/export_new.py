@@ -27,8 +27,9 @@ A model, step by step (what was done by hand for e11 / c09_outfit1 on 10-17 and 
              base follows the model's own skin (--follow auto, docs/roe-complete-nude.md section 20)
   variants   the same expressions / breasts for the _nude / _full PMX, and the _full body follows the cups
              (pmx_body_follows_cups.py)
-  archive    html/make_gallery.py --only <the new cards> --thumb-dir <E: thumbs>, archive_exports.py roe --only <the
-             new stems> (copies, self-checks, relinks the gallery to E:), then every gallery link is checked
+  archive    official_names.py (the game's names for the cards), html/make_gallery.py --only <the new cards>
+             --thumb-dir <E: thumbs>, archive_exports.py roe --only <the new stems> (copies, self-checks, relinks the
+             gallery to E:), then every gallery link is checked
 A suit: extract (when the id's base body FBX is not on D:), export_hq.py <id>:<suit> (assembled from the bundles, slot
 fixes, game materials, preview, PMX + bust B, XPS), archive.
 Logs and the result: D:\\roe_exports\\_new_runs\\<name>\\ (one .log per step + result.json).  Measured 2026-12-12 (the
@@ -335,8 +336,12 @@ def export_suit(cid, suit, args):
 
 def archive(run, stems, cards):
     """Gallery cards for these models only (a page built from all of D: would also take the nude bases there, which
-    stay off E:), then these stems to E:, then every gallery link checked."""
+    stay off E:), then these stems to E:, then every gallery link checked.  The game's names are read again first
+    (official_names.py -> html/official_names.json), so a new model's card carries its name; a failure keeps the old
+    names file."""
     out = {}
+    code, _ = run.call([sys.executable, os.path.join(HERE, "official_names.py")], "names.log")
+    out["names"] = "ok" if not code else "FAILED (old html/official_names.json kept)"
     code, _ = run.call([sys.executable, os.path.join(HERE, "html", "make_gallery.py"), "--only", ",".join(cards),
                         "--thumb-dir", THUMBS], "gallery.log")
     out["gallery"] = "ok" if not code else "FAILED"
