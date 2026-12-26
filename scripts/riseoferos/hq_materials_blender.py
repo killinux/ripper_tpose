@@ -264,6 +264,21 @@ def source_material(materials, picked, source, slot_name=""):
 
 
 EYE_TEXTURES = ("_IrisAlbedoTex", "_ScleraAlbedoTex", "_EyeBumpMap")
+# The 2026 hair shader (c09_outfit1's hair, 10-17 update; g03_outfit1 and m04 Amano 4, 12-11 update): _BaseMap +
+# _SpecularOcclusionShadowMaskMap (R specular, G strand occlusion, B shadow mask - the common hair's
+# _OcclusionMaskMap has the occlusion in R, the mask in G), keywords _ALPHATEST_ON _TRANSMISSION, _AnisoHairParam1/2;
+# no _ShiftNoiseMap and no HAIR_AM keyword, so until 2026-12-12 it was taken for an albedo-only material and the slot
+# kept the FBX's plain one: m04's crimson hair (albedo x _BaseColor 0.87 / 0.72 / 0.82) came out pastel pink
+HAIR_MASK = "_SpecularOcclusionShadowMaskMap"
+
+
+def hair_occlusion(tex):
+    """(texture slot, channel) of a hair material's strand occlusion, (None, None) without one."""
+    if "_OcclusionMaskMap" in tex:
+        return "_OcclusionMaskMap", "R"
+    if HAIR_MASK in tex:
+        return HAIR_MASK, "G"
+    return None, None
 
 
 def flat_kind(mdef):
@@ -273,7 +288,7 @@ def flat_kind(mdef):
     tex, kw = mdef["textures"], set(mdef["keywords"])
     if "_BaseMap" in tex or "_BaseColor" not in mdef["colors"]:
         return None
-    if "_ShiftNoiseMap" in tex or "HAIR_AM" in kw or any(k in tex for k in EYE_TEXTURES):
+    if "_ShiftNoiseMap" in tex or "HAIR_AM" in kw or HAIR_MASK in tex or any(k in tex for k in EYE_TEXTURES):
         return None
     return "glass" if mdef["floats"].get("_Surface", 0.0) > 0.0 else "flat"
 
@@ -300,7 +315,7 @@ def xps_alpha(mdef):
 
 def role_of(mdef):
     tex, kw = mdef["textures"], set(mdef["keywords"])
-    if "_ShiftNoiseMap" in tex or "HAIR_AM" in kw:
+    if "_ShiftNoiseMap" in tex or "HAIR_AM" in kw or HAIR_MASK in tex:
         return "hair"
     if "_IrisAlbedoTex" in tex or "_BaseMap" not in tex:
         return None                        # eyes (procedural shader), tears, empties: keep
@@ -376,12 +391,44 @@ def needed_textures(mdef, override):
     return out
 
 
+# the game's bundle folders, as hq_material_data.GAME / CACHE: the install dir and the runtime cache (an update's files)
+GAME_BUNDLES = r"D:\Program Files (x86)\Steam\steamapps\common\Rise of Eros\RiseOfEros_Data\StreamingAssets\AssetBundles"
+CACHE_BUNDLES = os.path.join(os.path.expanduser("~"), "AppData", "LocalLow", "Pinkcore", "Rise of Eros", "AssetBundles")
+DATA_BUNDLES = ("chara_mat_", "chara_tex_", "accessory_components_pc_", "chara_tex_components_pc_")
+
+
+def newer_bundles(cid, since, game=None):
+    """The game's material / texture bundles of `cid` (the kinds hq_material_data.select_bundles reads) written after
+    `since`: what a game update brought that a <cid>.json made before it has not read."""
+    out = []
+    for root in (game or GAME_BUNDLES, CACHE_BUNDLES):
+        if not os.path.isdir(root):
+            continue
+        for name in os.listdir(root):
+            low = name.lower()
+            if low.endswith(".ab") and low.startswith(DATA_BUNDLES) and "pc_%s" % cid in low \
+                    and os.path.getmtime(os.path.join(root, name)) > since:
+                out.append(name)
+    return out
+
+
 def load_data(cid, cache, materials=(), albedos=(), python=None, log=print, game=None):
-    """<cache>/<cid>.json, (re)made by hq_material_data.py when a wanted material or texture is missing."""
+    """<cache>/<cid>.json, (re)made by hq_material_data.py when a wanted material or texture is missing - or when a
+    slot's game material / colour texture is not in it and the game has a bundle of the character newer than it.
+    Until 2026-12-12 a material the data lacked was skipped: m01.json (12-06) knew nothing of the race suit of the
+    12-11 update, and 24 of its 27 slots kept their plain materials (jeans and top shiny like latex, the see-through
+    sleeves in grey blotches).  The rebuild reads every bundle of the id, so it runs once per update."""
     path = os.path.join(cache, "%s.json" % cid)
 
     def complete(data):
         mats = data["materials"]
+        bases = {_base_map(d).lower() for d in mats.values()}
+        if any(n not in mats for n in materials if n) or any(a.lower() not in bases for a in albedos if a):
+            newer = newer_bundles(cid, os.path.getmtime(path), game)
+            if newer:
+                log("[hq] %s.json lacks a slot's material and is older than %d bundle(s) of the game (%s): rebuilt"
+                    % (cid, len(newer), ", ".join(sorted(newer)[:3])))
+                return False
         wanted = set(materials) | {n for n, d in mats.items() if _base_map(d).lower() in {a.lower() for a in albedos}}
         for n in wanted:
             if n not in mats:
@@ -530,15 +577,16 @@ class Builder:
             tint.inputs["Color2"].default_value = linear(base_color) + (1.0,)
             base = tint.outputs["Color"]
 
-        # ambient occlusion: MGAC B (pbr / skin), strand occlusion R of the common hair MGA (hair)
-        occ_slot = "_OcclusionMaskMap" if role == "hair" else "_MetallicGlossMap"
+        # ambient occlusion: MGAC B (pbr / skin), strand occlusion R of the common hair MGA / G of the 2026 hair
+        # shader's HAIR_MASK (hair)
+        occ_slot, occ_ch = hair_occlusion(tex) if role == "hair" else ("_MetallicGlossMap", "B")
         sep = None
         if occ_slot in tex:
             mask = self.tex(n, tname(occ_slot), -900, 0, uv.outputs["UV"], "mask", non_color=True)
             sep = n.new("ShaderNodeSeparateRGB", -650, 0, "sep")
             n.link(mask.outputs["Color"], sep.inputs["Image"])
             ao = n.new("ShaderNodeMath", -450, 150, "ao", operation="MULTIPLY_ADD")    # 1 - s + s * ao
-            n.link(sep.outputs["R" if role == "hair" else "B"], ao.inputs[0])
+            n.link(sep.outputs[occ_ch], ao.inputs[0])
             shade = n.new("ShaderNodeMixRGB", -250, 300, "shade", blend_type="MULTIPLY")
             shade.inputs["Fac"].default_value = 1.0
             n.link(base, shade.inputs["Color1"])

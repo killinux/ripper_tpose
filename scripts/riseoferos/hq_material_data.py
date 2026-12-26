@@ -175,10 +175,24 @@ def save_png(img, path):
         os.remove(tmp)
 
 
+# the 2026 hair shader (c09_outfit1, g03_outfit1, m04): _BaseMap + this map (R specular, G strand occlusion, B shadow
+# mask), no _ShiftNoiseMap / HAIR_AM - see hq_materials_blender.HAIR_MASK
+HAIR_MASK = "_SpecularOcclusionShadowMaskMap"
+
+
+def hair_occlusion(tex):
+    """Same as hq_materials_blender.hair_occlusion: (slot, channel index) of a hair's strand occlusion."""
+    if "_OcclusionMaskMap" in tex:
+        return "_OcclusionMaskMap", 0
+    if HAIR_MASK in tex:
+        return HAIR_MASK, 1
+    return None, None
+
+
 def role_of(mdef):
     """Same rule as hq_materials_blender.role_of: hair / pbr / skin, or None (kept as the add-on made it)."""
     tex, kw = mdef["textures"], set(mdef["keywords"])
-    if "_ShiftNoiseMap" in tex or "HAIR_AM" in kw:
+    if "_ShiftNoiseMap" in tex or "HAIR_AM" in kw or HAIR_MASK in tex:
         return "hair"
     if "_IrisAlbedoTex" in tex or "_BaseMap" not in tex:
         return None
@@ -198,7 +212,7 @@ def flat_kind(mdef):
     tex, kw = mdef["textures"], set(mdef["keywords"])
     if "_BaseMap" in tex or "_BaseColor" not in mdef["colors"]:
         return None
-    if "_ShiftNoiseMap" in tex or "HAIR_AM" in kw or any(k in tex for k in EYE_TEXTURES):
+    if "_ShiftNoiseMap" in tex or "HAIR_AM" in kw or HAIR_MASK in tex or any(k in tex for k in EYE_TEXTURES):
         return None
     return "glass" if mdef["floats"].get("_Surface", 0.0) > 0.0 else "flat"
 
@@ -284,14 +298,14 @@ def export_maps(out_dir, mname, mdef, override, force=False, glass_alpha=None):
     alpha = albedo[..., 3:4]
     if fl.get("_Surface", 0.0) > 0.0 and role != "hair" and len(base) > 3 and base[3] < 1.0:
         alpha = alpha * max(float(base[3]), glass_alpha if premultiplied(mdef) else 0.0)
-    occ_slot = "_OcclusionMaskMap" if role == "hair" else "_MetallicGlossMap"
+    occ_slot, occ_ch = hair_occlusion(tex) if role == "hair" else ("_MetallicGlossMap", 2)
     mask = None
     if occ_slot in tex:
         mask = np.asarray(Image.open(os.path.join(out_dir, "textures", override.get(occ_slot, tex[occ_slot]["texture"])
                                                   + ".png")).convert("RGBA"), dtype=np.float32) / 255.0
     strength = fl.get("_OcclusionStrength", 1.0)
     if mask is not None:
-        ao = 1.0 - strength + strength * mask[..., 0 if role == "hair" else 2]
+        ao = 1.0 - strength + strength * mask[..., occ_ch]
     else:
         ao = np.ones(albedo.shape[:2], dtype=np.float32)
 

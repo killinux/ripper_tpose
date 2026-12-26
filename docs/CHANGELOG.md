@@ -14,6 +14,53 @@
 
 ---
 
+## 2026-12-12 — Rise of Eros：12-11 更新的新角色和套装高清导出（a13、m04、g03_outfit1、a01:2026xmas、m01:race）；修三处：补全裸体被紧身衣误导去跟随皮肤、2026 版头发着色器没认出来、新套装的游戏材质数据没重读
+
+1. **起因**：用户「ROE出了新角色，都导出来吧」。12-11 晚的更新下到运行时缓存（410 个文件 / 2.7 GB，安装目录没变）。
+   `export_new.py --list`：模型 3 个、套装 2 套，游戏清单里新增的角色包都已下载。官方名字（游戏文本）：
+   - a13 = 伊娜丝·圣狩者（O Holy Hunter，红色束腰 + 白丝袜的圣诞装，右臂一只雪人）；
+   - m04 = 天乃宫妃·圣槌祈铃（Jingle Bells，绳结 + 铃铛的圣诞装）；
+   - g03_outfit1 = 露妃·墨染金香（Inked Gold）的新配色：黑金换成深蓝 + 彩光蓝，头发是蓝色（游戏文本里还没有这件的名字）；
+   - a01:2026xmas = 伊娜丝·圣夜赠礼（Holy Night Gift，麋鹿发箍、蝴蝶结抹胸）；m01:race = 天乃宫妃的赛马装（马耳、
+     马笼头、破洞牛仔裤、马靴；游戏文本里还没有套装名）。
+2. **导出**：`python export_new.py a13 m04 g03_outfit1 a01:2026xmas m01:race --detach`，一次跑完 33 分钟。
+   每个模型 .blend / PMX（+ `_bustB`）/ XPS 和 `_nude` / `_full`；套装 .blend / PMX / XPS。全部归档到
+   `E:\game_export\RiseOfEros\`（Inase / Amano / Luf），画廊加了卡片。这是 `export_new.py` 第一次真跑模型
+   （11-14 只跑过套装），流程本身没出错；实测时间写进了它的说明和 riseoferos README。
+3. **修了三处**（都是这批模型暴露出来的，改在工具里，受影响的已重导、重新归档）：
+   - **a13 的 `_nude`：胸变成了束腰罩杯的形状**（杯沿一道折痕、看不到乳头，大腿中间一道丝袜边的印子）。
+     `complete_nude` 的身形跟随（11-14 为 i05 加的）按「5% 皮肤离裸模超过 1 cm」触发；a13 是 6.2%，但全在躯干
+     （束腰把乳沟往上挤），最多 13.8 mm。真正体型不同的 i05 是 p95 59 mm。改成数超过 2 cm 的（`FOLLOW_DEEP`），
+     a13 不再跟随，用家族裸模的身体；报告多了 `skin_deep_share` 和按身体部位的 `skin_off_regions`。
+     对比图 `E:\game_export\RiseOfEros\_hq_trial\补全_a13\`；`docs/roe-complete-nude.md` 20.4。
+   - **m04、g03_outfit1 的头发不是游戏材质**：游戏的 2026 版头发着色器只有 `_BaseMap` 和
+     `_SpecularOcclusionShadowMaskMap`（R 高光遮罩、G 发丝遮蔽、B 阴影遮罩），没有旧版的 `_ShiftNoiseMap` / `HAIR_AM`，
+     被当成「只有颜色贴图」留了 FBX 的普通材质。m04 深玫红导成了浅粉，g03_outfit1 的蓝发导成了棕发（`_full` 还错配了
+     家族头发）。`role_of` 认出它，发丝遮蔽取 G。对比图 `E:\game_export\RiseOfEros\_hq_trial\头发着色器_m04_g03\`；
+     `docs/roe-hq-materials.md` 第 2 节和第 5 节末尾。
+   - **m01:race 27 个槽只换了 3 个游戏材质**（牛仔裤、上衣像乳胶一样反光，透明袖子一块块灰斑）：`m01.json` 是 12-06
+     做的，没有 race 的材质；缓存检查对「要的材质不在 json 里」直接跳过，没去重读游戏。现在槽要的材质 / 颜色贴图找不到、
+     而游戏里这个角色有比 json 新的材质 / 贴图包时自动重读一次（`newer_bundles`）。重导后 26 / 27 换上（剩眼睛覆盖层）。
+     游戏材质插件用的是同一个文件，也一起受益。
+4. **没有动的**：
+   - m01 的裸体底模包也更新了：只是嘴部 328 个顶点挪了最多 2.6 mm（其余是顶点重排）和几段 eros01 动作，
+     `pc_m01_nk_bs` 没重导（m04 的补全用它，差别在头部以外看不到）。
+   - 积分商店的 13 件新饰品（圣诞帽、蕾丝内裤 / 丝袜、腰带、乳环 / 舌环等，所有角色通用）不是角色，没导。
+   - 套装里「胸罩(开)」这类打开状态的件照旧不装（规则和 latex / stewardess 一样）。
+   - 用到 2026 版头发的旧模型 c09_outfit1（10-17 导出）和可能的 b14_outfit1 没重导；c09_outfit1 的发色系数接近白色，
+     改后差别主要是发丝遮蔽。
+   - 头发的彩色高光（`_PrimarySpecularColor` 等）我们的材质对所有头发都没用，m04 改后比游戏视频还浅一点。
+5. **用户怎么用**：E 盘 `Inase\{blend,pmx,xps}\pc_a13_hd(_nude/_full)`、`pc_a01_2026xmas`；`Amano\…\pc_m04_hd(_nude/_full)`、
+   `pc_m01_race`；`Luf\…\pc_g03_outfit1_hd(_nude/_full)`。画廊 `scripts/riseoferos/html/index.html` 里都有卡片。
+   下次更新还是 `python export_new.py --list`，再 `python export_new.py <名字> --detach`。
+6. **验证**：
+   - 归档自检：模型各 9/9、套装各 3/3；画廊 2,279 个链接 0 缺失。重新归档后 E 盘和 D 盘的文件逐个比过 md5 一致。
+   - 预览图逐个看过，a13 / m04 / g03_outfit1 和游戏抽卡视频、立绘对比过；PMX 撕裂 0、表情 58、胸部物理两侧，
+     XPS 无缺图（导出报告）。
+   - 第一轮留在 E 盘、现在已不被引用的旧贴图 18 个（18.8 MB，m01:race 的 XPS 12 个、m04 / g03_outfit1 的
+     `_nude` / `_full` XPS 6 个）没删，等用户确认。
+   - 没在 MMD / XPS 本体里打开看过。
+
 ## 2026-11-28 — 剑星：热门服装 mod 下载页（41 个 mod、69 个文件）和这批的第一个样品（#174 Sexy Sweater）；`fill_materials.py` 现做的皮肤不再拿血迹层的粗糙度
 
 1. **起因**：用户问还有哪些火的 mod 没下。11-22 调研的 30 个一个都还没下，又查了 11-22 之后新出的服装（11 个），都做进下载页。

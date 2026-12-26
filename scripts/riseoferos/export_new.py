@@ -31,8 +31,9 @@ A model, step by step (what was done by hand for e11 / c09_outfit1 on 10-17 and 
              new stems> (copies, self-checks, relinks the gallery to E:), then every gallery link is checked
 A suit: extract (when the id's base body FBX is not on D:), export_hq.py <id>:<suit> (assembled from the bundles, slot
 fixes, game materials, preview, PMX + bust B, XPS), archive.
-Logs and the result: D:\\roe_exports\\_new_runs\\<name>\\ (one .log per step + result.json).  A model takes 20-40 min
-(a followed body: + 4 min per version), a suit 3-5 min.
+Logs and the result: D:\\roe_exports\\_new_runs\\<name>\\ (one .log per step + result.json).  Measured 2026-12-12 (the
+12-11 update: a13 m04 g03_outfit1 a01:2026xmas m01:race in one run, 33 min): a model 5-6 min, a suit 1-2 min plus the
+extraction of its base body when that is not on D: yet (a01 9 min, m01 6 min); a followed body: + 4 min per version.
 """
 import argparse
 import glob

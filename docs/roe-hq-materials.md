@@ -44,6 +44,10 @@
   - **MGAC**：R 金属度（只有金饰是白的）、G 光滑度、B 环境光遮蔽，A 和 G 几乎一样（相关系数 0.98–0.997）；
   - **头发**：`_BaseMap` 是 512 的灰色贴图（alpha 做裁切），颜色来自 `_BaseColor`；
     公共 `hair_rgbx_MGA` 的 R（= B）是发丝遮蔽，和颜色贴图的裁切区域一一对应；
+  - **2026 版头发**（c09_outfit1 起，12-11 更新的 g03_outfit1、m04 也是）：`_BaseMap` 是带颜色的贴图，另一张
+    `_SpecularOcclusionShadowMaskMap`（文件名 `…_hair_rgbx_MGAC`）按名字顺序 R 高光遮罩（发根暗、发梢亮）、
+    G 发丝遮蔽（和旧版 MGA 的 R 一样）、B 阴影遮罩（发片的形状，旧版 MGA 的 G）；关键字 `_TRANSMISSION`，
+    参数 `_AnisoHairParam1/2`。没有 `_ShiftNoiseMap`、没有 `HAIR_AM`（2026-12-12 才认出来，见第 5 节末尾）；
   - **皮肤**：有 `_SkinLutMap` 和 `_TranslucentColor`（透光）；
     脸的 `_DetailNormalMap` 是 256 的毛孔法线，平铺 70 倍（裸体身体 120 倍），强度 0.4；
   - **眼睛**：程序化着色器，用虹膜、眼白、遮罩、视差等参数。
@@ -317,7 +321,11 @@ python export_hq.py --list                 # 每个模型在 E 盘缺什么；--
   2026-10-17 起缓存放在 E 盘，清 D 盘不再丢；批量导出和两个 Blender 插件都自动找到它；
 - `ROE_PYTHON`：装了 UnityPy 的 Python。
 
-游戏更新后，删掉对应的 `<id>.json` 和用到的贴图，下次导出时会重新读取。
+游戏更新后不用手动删：槽要的游戏材质或颜色贴图在 `<id>.json` 里找不到、而游戏里这个角色有比它新的材质 / 贴图包
+（安装目录或运行时缓存里 `chara_mat_` / `chara_tex_` / `accessory_components_pc_` / `chara_tex_components_pc_`
+开头、名字带 `pc_<id>` 的包），导出时自动重读一次（2026-12-12 起，`hq_materials_blender.newer_bundles`）。
+重读会读这个角色的全部包，读完 json 比包新，不会反复重读。贴图本身换了（同名材质换了图）的更新不会触发，
+那种还是删掉 `<id>.json` 和那几张贴图。
 
 ### 手动操作（Blender 界面）
 
@@ -443,6 +451,28 @@ python export_hq.py --list                 # 每个模型在 E 盘缺什么；--
     - 改后 .blend 22 个材质里 18 个是游戏材质，眼睛 / 睫毛 / 眉毛以外没有普通材质；
     - PMX 主发是 `pc_f_nk_hair`，挑染是 `Rana_Onihair_obj001@oni`，结果是银发配一缕红色挑染；
     - 插件换 18 个，错误 0。
+- 2026-12-12 修两处（12-11 更新的新模型暴露出来；批量导出和插件共用）：
+  - **2026 版头发着色器没认出来**（`role_of`，`hq_materials_blender.py` 和 `hq_material_data.py` 两边同一条规则）。
+    - 现象：m04（天乃宫妃·圣槌祈铃）游戏里是深玫红头发，导出是浅粉；g03_outfit1（露妃·墨染金香的新配色）游戏里是
+      **蓝发**（颜色系数 0.38 / 0.50 / 0.85，配蓝裙子），导出是棕发。
+    - 原因：这种头发只有 `_BaseMap` 和 `_SpecularOcclusionShadowMaskMap`（第 2 节），没有 `_ShiftNoiseMap`、`HAIR_AM`。
+      旧规则按「只有颜色贴图」处理，槽保留 FBX 的普通材质：不乘颜色系数、没有发丝遮蔽。g03_outfit1 的 `_full`
+      更糟，头发被配成了家族的 `pc_g_nk_hair`（棕色）。
+    - 改法：有 `_SpecularOcclusionShadowMaskMap` 的也是头发（`HAIR_MASK`）；发丝遮蔽取它的 G 通道（旧版头发取
+      `_OcclusionMaskMap` 的 R，`hair_occlusion()`）。PMX / XPS 的贴图同样乘颜色系数和遮蔽。
+    - R 通道（高光遮罩，发根暗）还没用上：我们的头发材质对所有头发都是白色高光、不用游戏的彩色高光
+      （`_PrimarySpecularColor` 等）。m04 改后比游戏视频还浅一点，主要差在这里和游戏的暖光。对比图
+      `E:\game_export\RiseOfEros\_hq_trial\头发着色器_m04_g03\`。
+    - 用到它的材质（E 盘缓存里查到 3 个）：`pc_c09_hd_outfit1_hair`（10-17 导出，还没重导）、
+      `pc_g03_hd_hair_outfit1`、`pc_m04_hd_hair`（这两个同日已重导）。11-15 检查记下的 b14_outfit1 头发可能也是这种，没查。
+  - **新套装的材质数据没读**（`load_data`）。
+    - 现象：m01:race（天乃宫妃 赛马装）27 个槽只换了 3 个，牛仔裤和上衣像乳胶一样反光，透明袖子一块块灰斑。
+    - 原因：`m01.json` 是 12-06 做的，没有 race 的材质。缓存检查只看「要的材质在不在 json 里、在的话贴图齐不齐」，
+      不在的直接跳过，所以没有重读游戏。同一批的 a01:2026xmas 碰巧因为别的条件重读了，没出事。
+    - 改法：槽要的材质或颜色贴图 json 里没有，而游戏里这个角色有比 json 新的材质 / 贴图包（`newer_bundles()`，
+      第 5 节「游戏更新后」），就重读一次。重读后 json 比包新，不会反复读。
+    - 验证：重导 m01:race，日志 `[hq] m01.json lacks a slot's material and is older than 4 bundle(s) of the game …:
+      rebuilt`，27 个槽换了 26 个（剩下的是眼睛覆盖层 `eye_overlay`，所有模型都不换），self-check 3/3。
 
 ## 6. 限制和待办
 
@@ -454,7 +484,8 @@ python export_hq.py --list                 # 每个模型在 E 盘缺什么；--
       选材质规则改过以后（§5），重导就会变成玻璃，目前还没重导；
     - f01 鬼角套装 oni（11-14 导出）：主头发被配成了刘海那缕挑染的材质，整头变红；那缕挑染自己没有贴图。
       **同日已修并重导**，见 §5「选材质的规则」；
-    - b14_outfit1、c09_outfit1 的头发：游戏里是另一种头发着色器；
+    - b14_outfit1、c09_outfit1 的头发：游戏里是另一种头发着色器（2026-12-12 工具已能认出，见 §5 末尾；
+      这两个要重导才会生效，还没重导）；
     - e01 latex / latex_v2 的三片半透明亮面：颜色贴图是法线图，渲染里不明显；
     - a00 的液体身体。
   - **插件**：140 个 PMX 的数据已在缓存里，点了就换；其余 351 个第一次点要先读游戏，每个角色 20–75 秒。

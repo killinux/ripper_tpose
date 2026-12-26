@@ -114,7 +114,13 @@ LIMBS = (("Bip001 %s UpperArm", "Bip001 %s Forearm", "Bip001 %s Hand", "Bip001 %
 # (Sera 5, 11-13 update) has the i01 face and skeleton, but breasts up to 6.5 cm fuller and hips / thighs 1-3 cm
 # wider - 12.7 % of her skin lies more than 1 cm off pc_i01_nk_bs, against 0 (a08) to 2.7 % (d07) for the models
 # completed before.  Without it her _nude had the base's small breasts and her _full's chest bandage floated.
-FOLLOW_FAR = 0.01        # --follow auto: a skin vertex this far off the nude body is the model's own shape ...
+# Not for skin a tight outfit squeezes (12-11 update, a13 Inase 13): her corset pushes the breasts up - 6.2 % of her
+# skin (all of it on the torso, the cleavage over the corset; her legs are stockings) was more than 1 cm off
+# pc_a01_nk_bs, but never more than 13.8 mm (p95 11 mm; i05: p95 59 mm, max 65 mm).  Followed, her _nude took the
+# corset's cups for breasts (a fold across their tops, the nipples out of sight).  So auto counts only skin lying DEEP
+# off the body (FOLLOW_DEEP); the report's skin_off_regions says where the skin is off.
+FOLLOW_FAR = 0.01        # reported: share of the skin slots' vertices this far off the nude body (skin_off_share)
+FOLLOW_DEEP = 0.02       # --follow auto: a skin vertex this far off the nude body is the model's own shape ...
 FOLLOW_SHARE = 0.05      # ... and the body follows when this share of the skin slots' vertices is that far off
 FOLLOW_REACH = 0.08      # a nude vertex looks this far along its normal, both ways, for the model's skin
 FOLLOW_FACING = 0.5      # ... which must face the same way (cos of the two normals)
@@ -163,7 +169,7 @@ def args_after_dashes():
     p.add_argument("--name", default="", help="name of the new body object (default <model>_body)")
     p.add_argument("--follow", choices=("auto", "yes", "no"), default="auto",
                    help="the nude body takes the model's own skin shape first (follow_skin); auto: when the skin "
-                        "is off the nude body (FOLLOW_SHARE of it more than FOLLOW_FAR)")
+                        "is deep off the nude body (FOLLOW_SHARE of it more than FOLLOW_DEEP)")
     return p.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 
 
@@ -514,8 +520,9 @@ def follow_skin(nude_body, nude_slot, skin, outfit, mode):
       6. unfold: vertices of triangles turned against their corners' normals (FOLLOW_UNFOLD) and FOLLOW_UNFOLD_RINGS
          rings around them are smoothed in place - what the even-out left of the crease under the breasts.
     UVs, texture, weights stay the nude base's; shape keys move with the mesh.  mode auto runs it only when
-    FOLLOW_SHARE of the skin slots' vertices (hands / feet / head / neck left out) lie more than FOLLOW_FAR off the
-    nude body.  Returns the report entry."""
+    FOLLOW_SHARE of the skin slots' vertices (hands / feet / head / neck left out) lie more than FOLLOW_DEEP off the
+    nude body (skin a tight outfit squeezes lies within about a centimetre; the report also gives the share more than
+    FOLLOW_FAR off, and per part of the body: share and max mm).  Returns the report entry."""
     out = {"mode": mode}
     if mode == "no" or not skin:
         return out
@@ -539,9 +546,14 @@ def follow_skin(nude_body, nude_slot, skin, outfit, mode):
     used = used[~keep_pts[used]]
     off = np.array([(Vector(pts[i]) - nude_tree.find_nearest(Vector(pts[i]))[0]).length for i in used])
     out["skin_off_share"] = round(float((off > FOLLOW_FAR).mean()), 4) if len(off) else 0.0
+    out["skin_deep_share"] = round(float((off > FOLLOW_DEEP).mean()), 4) if len(off) else 0.0
     out["skin_off_mm"] = {"p95": round(float(np.percentile(off, 95)) * 1000, 1),
                           "max": round(float(off.max()) * 1000, 1)} if len(off) else {}
-    if mode == "auto" and out["skin_off_share"] < FOLLOW_SHARE:
+    if len(off):                                    # where it is off: share of each part's skin more than FOLLOW_FAR
+        reg = np.concatenate(reg_pts)[used]
+        out["skin_off_regions"] = {r: [round(float((off[reg == r] > FOLLOW_FAR).mean()), 4),
+                                       round(float(off[reg == r].max()) * 1000, 1)] for r in sorted(set(reg))}
+    if mode == "auto" and out["skin_deep_share"] < FOLLOW_SHARE:
         out["followed"] = False
         return out
 
