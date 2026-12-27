@@ -1,0 +1,6 @@
+# work files of the tools (index, logs) - not for the repo
+*.sqlite
+*.log
+one*.json
+other_repo_files.txt
+__pycache__/

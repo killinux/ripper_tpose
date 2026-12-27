@@ -8,6 +8,10 @@ D 盘快满了（2026-09-26 只剩 91 GB），各游戏的导出一共约 470 GB
 以后某个游戏又导出了新角色（新文件照旧先落在 D 盘各自的导出目录），再跑一次同样的命令：只会拷新的和
 改过的文件，目录清单、可删除清单、画廊链接一起更新。
 
+**2026-12-27 起归档实际在 `D:\game_export`，`E:\game_export` 是指向它的目录联接**，文档和脚本里的
+`E:\game_export\...` 路径照常可用。那天按用户的要求把归档精简成「blend + pmx 成品 + 高清材质」，xps 等不再保留，
+见下面「精简并搬到 D 盘」一节。
+
 ## 用法
 
 ```powershell
@@ -194,6 +198,59 @@ python delete_paths.py --frames-only <旧临时目录>         # 只删渲染帧
 - `E:\game_export\CCFF7R\_work\raw`；
 - ROE 11-15 的修复前备份 `backup_替换前_20261115`；
 - 六个窗口旧临时目录里的数据，一共 64.5 GB。
+
+## 精简并搬到 D 盘（2026-12-27，`slim_move\`）
+
+用户：「E:\game_export 下面导出的想做个清理，目前已经导出的完整的 blender和pmx ，按游戏目录，把有用的都移动到D:盘，
+保留高清材质的，然后E盘的清理掉」「最终按游戏分类只留一份」。当时 E 盘只剩 59 GB，归档 462.8 GB（合集是硬链接，
+实占 430.8 GB）。做完以后 `D:\game_export` 有 116,813 个文件，贴图去重后实占约 240 GB，E 盘腾出 431 GB。
+
+| 保留 | 不留（已删，没有别的副本） |
+|---|---|
+| `<游戏>\<角色>\blend\<造型>`、`pmx\<造型>`（.pmx、贴图、检查图和视频） | `xps` 目录（61 GB） |
+| 高清材质：ROE `_meta\_hq_materials`、剑星 `_meta\hq_materials`、`_raymmd` | pmx 目录里的 `*_converted.blend`，`_scenes` / `_check` 下的测试 .blend（22 GB） |
+| 有 `_HQ.blend` 的造型只留 `_HQ.blend`；美服洛英有 `_HD` 目录的造型只留 `_HD` | 对应的普通版（5 GB）。例外写在 `keep_exceptions.txt`：mishi / 对战游戏的工具当输入用的 6 个剑星普通版 .blend 等 |
+| `_混搭`、`_18系列_ウィンク修正`、`_表情移植`、`_抽奖模型`、试验 / 演示目录、`backup_*`、动作 / vam / 2D 图 | `_meta\mod_sources`（21 GB）、`_work` 缓存（10 GB）、ThroneOfDesire 的 `fbx`（3 GB） |
+| 合集（`_GANTZ合集`、`_毒液合集`、ROE `_合集`）：硬链接照旧，合集自己的文件照搬 | 合集里指向上面这些的链接 |
+
+只有 fbx 一种格式的造型（ROE `Enemy\en_flesh_horror_001`）留着。普通版造型的检查图（`preview*.png`）放到了它的
+`_HD` 目录里。
+
+```powershell
+cd scripts\archive\slim_move
+python walk_index.py --db index.sqlite --link-min 0 E:\game_export   # 文件索引：大小、时间、硬链接
+python classify.py --by-game                                         # 每一类多大；分类规则就在 classify.py 里
+python migrate.py options --keep T-trial,B-backup --drop S-plain,S-converted,S-scenes,M-mods
+python migrate.py plan                                               # 每个游戏搬多少、不搬多少
+python migrate.py copy                                               # 边拷边算 md5、回读核对；原来的硬链接在目标盘照做
+python migrate.py verify --rehash                                    # 从目标盘把全部文件重读一遍
+python migrate.py selfcheck                                          # Blender 打开每个 .blend，查每个 .pmx 的贴图
+python migrate.py swap --root E:\game_export_old_20261227            # 旧目录改名 + 原位置建联接，路径几乎不中断
+python migrate.py delete --root E:\game_export_old_20261227 --approve <类别,...> [--apply]
+python migrate.py dedupe [--apply]                                   # textures 目录里内容相同的贴图 → 硬链接
+python relink_hq.py --apply                                          # 画廊里指向普通版的链接 → 高清版
+python link_check.py --after                                         # 画廊 / 教程页现在的失效链接
+python d_leftovers.py --apply                                        # 删 D 盘工作目录前，把日志和清单存进归档的 _meta
+```
+
+`copy` / `delete` / `dedupe` / `relink_hq` 不带 `--apply` 都只是预览。`delete` 只删两种文件：清单里已经在目标盘、
+大小一致、拷完以后源文件没再改过的，和 `--approve` 点名的类别；别的原样留下并列出来。
+记录在 `D:\game_export\_meta\migrate_20261227\`：`manifest.sqlite`（每个文件的 md5 和怎么来的）、
+`index_before_swap.sqlite`（删之前 E 盘的完整文件表）、`selfcheck_*.json`、`tools\`（当时用的脚本）。
+
+留意：
+
+- **贴图是硬链接**。各造型 `textures\` 里内容相同的贴图（34,889 个文件，70 GB）共用一份数据。要改贴图就写到新文件
+  再替换（`os.replace`），不要原地打开改写，否则共用它的造型会一起变。`_meta\_hq_materials`、`backup_*`、预览图
+  没有合并。
+- 爆衣插件、胸部六种对比这些演示场景的 BGM 用相对路径指到 `E:\Downloads\mmd\...`：从 `E:\game_export\...` 打开
+  正常，直接从 `D:\game_export\...` 打开会找不到声音。北方遗迹场景等用的是 `E:\game_export\...` 绝对路径，靠联接。
+- 画廊页里的 XPS 按钮（约 1,640 个链接）点不开了。`archive_exports.py` 的规则没改：以后归档新导出时仍会拷 xps
+  和 `_converted.blend`。
+- `delete_archived.py` 判断「已归档」要看归档里的副本还在不在，所以 D 盘工作目录里的 xps、普通版会显示成没归档。
+- 同一天按用户的话删了 D 盘的 `stellarblade_exports`、`roe_exports`、`hs2_exports`、`venom_mods`（日志、清单和
+  `roe_exports` 里没归档过的 0.3 GB 在各游戏的 `_meta\<目录名>_leftovers_20261227\`）、`ninjar`、`vindictus`
+  （洛英美服客户端）。
 
 ## 画廊链接
 

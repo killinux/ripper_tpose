@@ -1,0 +1,22 @@
+# plain Stellar Blade .blend files that tools of other repos (mishi, roe_fighter_unity, roe_fighter_unity2) take as input
+StellarBlade\Raven\blend\Raven\Raven.blend
+StellarBlade\Raven\blend\Raven_Nude\Raven_Nude.blend
+StellarBlade\Eve\blend\CH_P_EVE_Nikke_06\Eve_CH_P_EVE_Nikke_06.blend
+StellarBlade\Eve\blend\Nude_Barefoot\Eve_Nude_Barefoot.blend
+StellarBlade\Reika\blend\Mod_GantzReika_A\Eve_Mod_GantzReika_A.blend
+StellarBlade\Reika\blend\Mod_GantzReika_B\Eve_Mod_GantzReika_B.blend
+# files a kept .blend reads (found by the D: self-check 12-27): Vindictus Fiona_BaseBody_mmd.blend -> its xps textures
+Vindictus\Fiona\xps\Fiona_BaseBody\MI_Fiona_Face01_EyeBall_baked.png
+Vindictus\Fiona\xps\Fiona_BaseBody\MI_Fiona_Face01__baked.png
+Vindictus\Fiona\xps\Fiona_BaseBody\MI_Fiona_Hair01_baked.png
+Vindictus\Fiona\xps\Fiona_BaseBody\MI_Fona_Face01_EyeLash_baked.png
+Vindictus\Fiona\xps\Fiona_BaseBody\MI_Fona_Face01_Eyebrow_baked.png
+Vindictus\Fiona\xps\Fiona_BaseBody\T_Fiona_Face01_N.png
+Vindictus\Fiona\xps\Fiona_BaseBody\T_PC_Eye_N.png
+Vindictus\Fiona\xps\Fiona_BaseBody\T_Teeth01_BC.png
+Vindictus\Fiona\xps\Fiona_BaseBody\T_Teeth01_NA.png
+Vindictus\Fiona\xps\Fiona_BaseBody\T_pc_fiona_basebody02_D.png
+Vindictus\Fiona\xps\Fiona_BaseBody\T_pc_fiona_basebody02_N.png
+Vindictus\Fiona\xps\Fiona_BaseBody\T_pc_fiona_hand_foot02_D.png
+Vindictus\Fiona\xps\Fiona_BaseBody\T_pc_fiona_hand_foot02_N.png
+Vindictus\Fiona\xps\Fiona_BaseBody\inner_diffuse.png

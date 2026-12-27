@@ -14,6 +14,34 @@
 
 ---
 
+## 2026-12-27 — 归档精简并搬到 D 盘：只留 blend / pmx 成品和高清材质，`E:\game_export` 改成指向 `D:\game_export` 的联接（`scripts/archive/slim_move`）
+
+1. **起因**：用户「E:\game_export 下面导出的想做个清理，目前已经导出的完整的 blender和pmx ，按游戏目录，把有用的都移动到D:盘，
+   保留高清材质的，然后E盘的清理掉」「D盘中哪些可清理的也盘点一下，最终按游戏分类只留一份」。E 盘当时只剩 59.5 GB；
+   归档 155,528 个文件 462.8 GB（合集是硬链接，实占 430.8 GB）。
+2. **新增**：`scripts/archive/slim_move/` 一套脚本：`walk_index.py`（文件索引，带硬链接号）、`classify.py`（每个文件归到
+   哪一类的规则）、`migrate.py`（`plan` / `copy` / `verify` / `selfcheck` / `swap` / `delete` / `dedupe` 等）、
+   `link_check.py`、`relink_hq.py`（画廊链接）、`d_state.py`、`d_leftovers.py`（D 盘工作目录）、`drive_top.py`（整盘占用）。
+   用法和注意事项在 `scripts/archive/README.md` 的「精简并搬到 D 盘」一节。
+3. **结果和兼容性**：归档现在在 `D:\game_export`（116,813 个文件，贴图去重后实占 237 GB），`E:\game_export` 是指向它的
+   目录联接，原来的路径、画廊链接、脚本默认值都不用改。不再保留（已删，没有副本）：`xps` 目录、pmx 目录里的
+   `*_converted.blend` 和 `_scenes` / `_check` 下的测试 .blend、`_meta\mod_sources`、`_work` 缓存、ThroneOfDesire 的 `fbx`、
+   已有 `_HQ.blend` / `_HD` 版本的造型的普通版（例外写在 `keep_exceptions.txt`）。各造型 `textures\` 里内容相同的贴图合并成
+   硬链接（34,889 个，70 GB）：改贴图要另存再替换，不要原地改写。画廊：剑星、美服洛英两页里指向普通版的链接改到高清版；
+   各画廊的 XPS 按钮（约 1,640 个链接）失效。`archive_exports.py` 的归档规则没改。
+4. **用户操作**：模型照旧从 `E:\game_export\<游戏>\<角色>\blend|pmx\<造型>\` 打开（实际在 D 盘）。爆衣插件、胸部六种对比
+   这些演示场景的 BGM 用相对路径指到 `E:\Downloads\mmd`，要从 `E:\game_export\...` 打开，直接从 `D:\game_export\...` 打开
+   没有声音。同一天按用户勾选删了 D 盘的 `stellarblade_exports`、`roe_exports`、`hs2_exports`、`venom_mods`、`ninjar`、
+   `vindictus`（洛英美服客户端）；日志和清单留在各游戏的 `_meta\<目录名>_leftovers_20261227\`。
+5. **实现原理**：先建文件索引，按路径规则把每个文件归到「保留」或「不搬」的类别。复制时边拷边算 md5、写成 `.part~` 再改名、
+   回读核对；原来互为硬链接的文件在目标盘照做；合集里的硬链接跟随归档原件，合集自己的文件照搬。切换时把旧目录整体改名、
+   原位置 `mklink /J`，再按清单删旧目录——只删「目标盘上有同样大小的副本、而且源文件拷完以后没再改过」的文件和点名批准的
+   类别。记录在 `D:\game_export\_meta\migrate_20261227\`（`manifest.sqlite`、`index_before_swap.sqlite`、`selfcheck_*.json`）。
+6. **验证**：先做样品（美服洛英 49 个造型）；全量复制 0 个失败；从 D 盘全量重读 md5 三遍（去重前两遍、去重后一遍），
+   不一致的只有事后重新生成的 8 个 README 和剑星的 `models.json`；2,532 个保留的 .blend 用 Blender 3.6 后台全部打开，
+   2,782 个 .pmx 的贴图表逐个核对，报出的缺失都是 E 盘上原来就缺的或 BGM 的相对路径；旧目录 155,528 个文件删除 0 个失败，
+   E 盘可用 59.5 → 516 GB。
+
 ## 2026-12-26 — Rise of Eros：伊娜丝·圣夜赠礼「胸罩(开)」版（卡池 A040 的样子）导出成 blend / PMX / XPS；画廊每张卡片补上游戏官方中文名（可搜索）；画廊卡片的变体存根名修正
 
 1. **起因**：用户「ROE又有新模型了，inase的，做成blender，pmx，xps吧」。查 12-25 晚的更新（运行时缓存 48 个文件，
